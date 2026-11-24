@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/currentTabFragment"
+        android:title="@string/current_tab_bar_item"
+        android:icon="@drawable/location_icon" />
+
+    <item
+        android:id="@+id/listTabFragment"
+        android:title="@string/list_tab_bar_item"
+        android:icon="@drawable/list_icon" />
+</menu>

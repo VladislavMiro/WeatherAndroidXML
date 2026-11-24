@@ -14,9 +14,6 @@ navigation = "2.10.2"
 ksp = "2.3.9"
 retrofit = "3.0.0"
 okhttp = "5.5.1"
-serializationPlugin = "2.4.21"
-kotlinxSerialization = "1.13.0"
-kotl = "1.0.0"
 
 
 [libraries]

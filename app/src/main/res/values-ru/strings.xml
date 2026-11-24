@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weather</string>
+    <string name="hello_blank_fragment">Привет</string>
+    <string name="current_tab_bar_item">Текущая</string>
+    <string name="list_tab_bar_item">Список</string>
 </resources>
