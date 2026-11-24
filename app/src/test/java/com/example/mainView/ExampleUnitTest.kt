@@ -1,4 +1,4 @@
-package com.example.weatherandroidxml
+package com.example.mainView
 
 import org.junit.Test
 

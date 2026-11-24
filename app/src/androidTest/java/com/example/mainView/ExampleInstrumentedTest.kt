@@ -1,4 +1,4 @@
-package com.example.weatherandroidxml
+package com.example.mainView
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

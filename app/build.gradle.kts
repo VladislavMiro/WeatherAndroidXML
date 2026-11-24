@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.weatherandroidxml"
+    namespace = "com.example.mainView"
     compileSdk {
         version = release(37)
     }
