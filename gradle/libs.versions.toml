@@ -14,8 +14,9 @@ navigation = "2.10.2"
 ksp = "2.3.9"
 retrofit = "3.0.0"
 okhttp = "5.5.1"
-kotlin = "2.4.21"
+serializationPlugin = "2.4.21"
 kotlinxSerialization = "1.13.0"
+kotl = "1.0.0"
 
 
 [libraries]
@@ -35,12 +36,11 @@ androidx-navigation-ui = { group = "androidx.navigation", name = "navigation-ui-
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 retrofit-converter-kotlinx = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
 okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
-kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 dagger-hilt = { id = "com.google.dagger.hilt.android", version.ref = "daggerhilt" }
 navigation-safeargs = { id = "androidx.navigation.safeargs.kotlin", version.ref = "navigation" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+
 
