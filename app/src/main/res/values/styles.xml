@@ -2,6 +2,14 @@
 
     <style name="Widget.Theme.WeatherAndroidXML.MyView" parent="">
         <item name="android:background">@color/gray_400</item>
-        <item name="exampleColor">@color/light_blue_400</item>
     </style>
+
+    <style name="DayForecastItemTextView" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textAlignment">center</item>
+        <item name="android:textSize">14.sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/secondFont</item>
+        <item name="android:layout_marginVertical">5.dp</item>
+    </style>
+
 </resources>

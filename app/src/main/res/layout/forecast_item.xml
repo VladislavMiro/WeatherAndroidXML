@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="110.dp"
+    android:layout_height="110.dp"
+    android:gravity="center"
+    android:background="@drawable/rounded_rectangle"
+    android:backgroundTint="@color/background"
+    android:clipToOutline="true"
+    android:layout_marginEnd="12dp"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/day_forecast_time"
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:text="@string/weather_view_header_empty_string"
+        style="@style/DayForecastItemTextView" />
+    
+    <ImageView
+        android:id="@+id/day_forecast_icon"
+        android:layout_width="50.dp"
+        android:layout_height="50.dp"
+        android:contentDescription="@string/weather_view_header_empty_string"
+        android:scaleType="fitCenter"
+        android:src="@drawable/d116" />
+
+    <TextView
+        style="@style/DayForecastItemTextView"
+        android:id="@+id/day_forecast_temperature"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/weather_view_header_empty_string" />
+
+
+</LinearLayout>

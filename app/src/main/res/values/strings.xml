@@ -5,4 +5,5 @@
     <string name="current_tab_bar_item">Current</string>
     <string name="list_tab_bar_item">List</string>
     <string name="weather_view_header_empty_string" translatable="false">--</string>
+    <string name="day_forecast_title">Day Forecast</string>
 </resources>

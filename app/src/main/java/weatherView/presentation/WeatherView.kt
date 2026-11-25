@@ -11,13 +11,16 @@ import weatherView.presentation.uiElements.WeatherHeaderView
 import com.example.mainView.databinding.FragmentWeatherViewBinding
 import weatherView.domain.models.Condition
 import weatherView.domain.models.CurrentWeather
+import weatherView.domain.models.DailyForecast
 import weatherView.domain.models.Region
 import weatherView.domain.models.Weather
+import weatherView.presentation.uiElements.DayForecastView
 
 class WeatherView : Fragment() {
 
     private lateinit var binding: FragmentWeatherViewBinding
     private lateinit var headerView: WeatherHeaderView
+    private lateinit var dayForecastView: DayForecastView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,13 +53,22 @@ class WeatherView : Fragment() {
                 condition = "Cloudy",
                 location = "Moscow"
             ),
-            forecast = emptyList()
+            dailyForecast = listOf(
+                DailyForecast(time = "00:00", temp = "12", icon = null),
+                DailyForecast(time = "00:00", temp = "12", icon = null),
+                DailyForecast(time = "00:00", temp = "12", icon = null),
+                DailyForecast(time = "00:00", temp = "12", icon = null),
+                DailyForecast(time = "00:00", temp = "12", icon = null),
+                DailyForecast(time = "00:00", temp = "12", icon = null)
+            )
         )
 
         headerView.setData(data.current)
+        dayForecastView.setData(data.dailyForecast)
     }
 
     private fun setupFragment() {
         headerView = binding.weatherHeaderView
+        dayForecastView = binding.dayForecast
     }
 }
