@@ -1,0 +1,54 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/background"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+<TextView
+    android:id="@+id/locationLabel"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textColor="@color/font"
+    android:layout_gravity="center"
+    android:textAlignment="center"
+    android:textSize="34.sp"
+    android:autoSizeMaxTextSize="34.sp"
+    android:autoSizeMinTextSize="12.sp"
+    android:textStyle="bold"
+    android:paddingBottom="10.dp"
+    android:text="@string/weather_view_header_empty_string" />
+
+<TextView
+    android:id="@+id/descriptionLabel"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textColor="@color/secondFont"
+    android:textAlignment="center"
+    android:textSize="14.sp"
+    android:autoSizeMaxTextSize="14.sp"
+    android:autoSizeMinTextSize="12.sp"
+    android:textStyle="normal"
+    android:text="@string/weather_view_header_empty_string"/>
+
+<ImageView
+    android:id="@+id/imageView"
+    android:layout_width="128dp"
+    android:layout_height="128dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/d113"
+    android:contentDescription="@string/weather_view_header_empty_string" />
+
+<TextView
+    android:id="@+id/temperatureLabel"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textColor="@color/font"
+    android:textAlignment="center"
+    android:textSize="64.sp"
+    android:autoSizeMaxTextSize="64.sp"
+    android:autoSizeMinTextSize="24.sp"
+    android:textStyle="bold"
+    android:text="@string/weather_view_header_empty_string" />
+
+</LinearLayout>
