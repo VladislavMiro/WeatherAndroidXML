@@ -12,7 +12,6 @@ import androidx.core.content.ContextCompat
 import com.example.mainView.R
 import com.example.mainView.databinding.DayForecastViewBinding
 import weatherView.domain.models.DailyForecast
-import weatherView.domain.models.Forecast
 
 class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayForecastViewHolder>() {
 

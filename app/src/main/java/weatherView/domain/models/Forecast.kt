@@ -1,7 +1,10 @@
 package weatherView.domain.models
 
-data class Forecast(
-    val date: String,
-    val hour: List<DailyForecast>,
-    val day: DayWeather
+import android.graphics.drawable.Drawable
+
+data class WeekForecast(
+    val day: String,
+    val icon: Drawable?,
+    val condition: String,
+    val temperature: String
 )

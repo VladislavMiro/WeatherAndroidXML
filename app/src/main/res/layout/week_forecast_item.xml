@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@color/secondBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="54.dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/week_forecast_item_week_day_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="100.dp"
+            style="@style/WeekForecastItemLabels"
+            android:text="@string/weather_view_header_empty_string"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:layout_weight="1"
+            android:padding="10.dp">
+
+            <ImageView
+                android:id="@+id/week_forecast_item_icon"
+                android:layout_width="32.dp"
+                android:layout_height="32.dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/d116" />
+
+            <TextView
+                android:id="@+id/week_forecast_item_condition_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="5.dp"
+                style="@style/WeekForecastItemLabels"
+                android:text="@string/weather_view_header_empty_string"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/week_forecast_item_temp_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/WeekForecastItemLabels"
+            android:text="@string/week_forecast_empty_temp_label"
+            />
+
+    </LinearLayout>
+
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="1.dp"
+        android:foreground="@color/secondFont"
+        />
+
+</LinearLayout>

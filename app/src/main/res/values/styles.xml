@@ -11,5 +11,20 @@
         <item name="android:textColor">@color/secondFont</item>
         <item name="android:layout_marginVertical">5.dp</item>
     </style>
+    
+    <style name="WeatherViewTitle" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textAlignment">textStart</item>
+        <item name="android:textColor">@color/secondFont</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16.sp</item>
+        <item name="android:padding">16.dp</item>
+    </style>
+
+    <style name="WeekForecastItemLabels" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textAlignment">textStart</item>
+        <item name="android:textColor">@color/secondFont</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">14.sp</item>
+    </style>
 
 </resources>

@@ -1,0 +1,4 @@
+<resources>
+    <declare-styleable name="WeekForecastView">
+    </declare-styleable>
+</resources>

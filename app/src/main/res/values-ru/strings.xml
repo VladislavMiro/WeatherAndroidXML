@@ -5,4 +5,5 @@
     <string name="current_tab_bar_item">Текущая</string>
     <string name="list_tab_bar_item">Список</string>
     <string name="day_forecast_title">Прогноз на день</string>
+    <string name="week_forecast_title">Прогноз на неделю</string>
 </resources>

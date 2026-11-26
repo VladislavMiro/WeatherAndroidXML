@@ -1,0 +1,35 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:layout_margin="16.dp"
+    android:background="@drawable/rounded_rectangle">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/WeatherViewTitle"
+        android:text="@string/week_forecast_title"/>
+    
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/week_forecast_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never"
+        android:paddingHorizontal="16.dp"
+        android:paddingBottom="16.dp"
+        android:isScrollContainer="false"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/week_forecast_item"
+        tools:itemCount="7"
+        tools:orientation="vertical"/>
+
+</LinearLayout>
