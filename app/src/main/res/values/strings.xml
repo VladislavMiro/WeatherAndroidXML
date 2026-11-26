@@ -8,4 +8,13 @@
     <string name="day_forecast_title">Day Forecast</string>
     <string name="week_forecast_title">Week Forecast</string>
     <string name="week_forecast_empty_temp_label" translatable="false">--/--</string>
+    <string name="air_condition_title">Air Condition</string>
+    <string name="see_more_button">See more</string>
+    <string name="feels_like">Feels like</string>
+    <string name="wind">Wind</string>
+    <string name="chance_of_rain">Chance of rain</string>
+    <string name="uv_index">UV index</string>
+    <string name="precent" translatable="false">%</string>
+    <string name="celsius_symbol" translatable="false">°</string>
+    <string name="metresPerSecond">m/s</string>
 </resources>

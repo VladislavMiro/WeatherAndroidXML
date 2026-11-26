@@ -4,6 +4,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="background">#0A121E</color>
     <color name="secondBackground">#202B3C</color>
+    <color name="systemBlue">#3478F6</color>
     <color name="font">#F1F1F1</color>
     <color name="secondFont">#7C8291</color>
     <color name="light_blue_400">#FF29B6F6</color>
