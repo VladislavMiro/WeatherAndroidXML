@@ -39,7 +39,7 @@ class WeatherHeaderView : LinearLayout {
     fun setData(data: CurrentWeather) {
         locationTextView.text = data.location
         descriptionTextView.text = data.condition
-        temperature.text
+        temperature.text = data.temp
 
         data.icon?.let { icon ->
             imageView.setImageDrawable(icon)

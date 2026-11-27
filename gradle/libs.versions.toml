@@ -14,7 +14,7 @@ navigation = "2.10.2"
 ksp = "2.3.9"
 retrofit = "3.0.0"
 okhttp = "5.5.1"
-
+swipeToRefresh = "1.2.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -33,6 +33,7 @@ androidx-navigation-ui = { group = "androidx.navigation", name = "navigation-ui-
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 retrofit-converter-kotlinx = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
 okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+swipeToRefresh = { group = "androidx.swiperefreshlayout", name = "swiperefreshlayout", version.ref = "swipeToRefresh"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

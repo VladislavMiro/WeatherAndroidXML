@@ -5,6 +5,11 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import weatherView.presentation.uiElements.WeatherHeaderView
 import com.example.mainView.databinding.FragmentWeatherViewBinding
 import weatherView.domain.models.AirCondition
@@ -24,6 +29,8 @@ class WeatherView : Fragment() {
     private lateinit var dayForecastView: DayForecastView
     private lateinit var weekForecastView: WeekForecastView
     private lateinit var airConditionView: AirConditionView
+    private lateinit var swipeRefreshLayout: SwipeRefreshLayout
+    private lateinit var contentContainer: View
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,9 +95,29 @@ class WeatherView : Fragment() {
         dayForecastView = binding.dayForecast
         weekForecastView = binding.weekForecast
         airConditionView = binding.airCondition
+        swipeRefreshLayout = binding.swipeToRefreshLayout
+        contentContainer = binding.contentContainer
 
         airConditionView.onClickSeeMoreButton {
             println("click works")
         }
+
+        setupSwipeToRefreshLayout()
     }
-}
+
+    private fun setupSwipeToRefreshLayout() {
+        ViewCompat.setOnApplyWindowInsetsListener(contentContainer) { view, windowInsets ->
+            val topInset = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+
+            view.updatePadding(top = topInset)
+
+            swipeRefreshLayout.setProgressViewOffset(
+                false,
+                topInset,
+                topInset + 120
+            )
+
+            windowInsets
+        }
+    }
+ }

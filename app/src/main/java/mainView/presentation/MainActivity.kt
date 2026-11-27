@@ -36,7 +36,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupActivity() {
-        ignoreBottomInsets()
         setupNavController()
     }
 
@@ -47,24 +46,6 @@ class MainActivity : AppCompatActivity() {
         val navController = navHostFragment.navController
 
         binding.tabBar.setupWithNavController(navController)
-    }
-
-    private fun ignoreBottomInsets() {
-        val mainView = binding.main
-
-        ViewCompat.setOnApplyWindowInsetsListener(mainView) { view, windowInsets ->
-            val statusBar = WindowInsetsCompat.Type.statusBars()
-            val insets = windowInsets.getInsets(statusBar)
-
-            view.updatePadding(
-                left = insets.left,
-                top = insets.top,
-                right = insets.right,
-                bottom = 0
-            )
-
-            windowInsets
-        }
     }
 
 }
