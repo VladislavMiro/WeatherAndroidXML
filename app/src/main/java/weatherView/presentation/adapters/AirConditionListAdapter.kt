@@ -1,5 +1,6 @@
 package weatherView.presentation.adapters
 
+import android.annotation.SuppressLint
 import android.content.res.Resources
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -13,6 +14,7 @@ class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.Air
 
     private var data: List<AirCondition> = emptyList()
 
+    @SuppressLint("NotifyDataSetChanged")
     fun setData(data: List<AirCondition>) {
         this.data = data
         notifyDataSetChanged()
@@ -34,7 +36,7 @@ class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.Air
     override fun getItemCount(): Int = data.size
 
     class AirConditionListViewHolder(
-        private val binding: AirConditionItemBinding,
+        binding: AirConditionItemBinding,
         private val resources: Resources
     ) : RecyclerView.ViewHolder(binding.root) {
         private val imageView: ImageView = binding.airConditionIcon

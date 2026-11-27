@@ -1,22 +1,19 @@
 package weatherView.presentation.adapters
 
-import android.graphics.drawable.Drawable
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
-import androidx.recyclerview.widget.RecyclerView
-import com.example.mainView.databinding.ForecastItemBinding
-import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.content.ContextCompat
-import com.example.mainView.R
-import com.example.mainView.databinding.DayForecastViewBinding
+import androidx.recyclerview.widget.RecyclerView
+import com.example.mainView.databinding.ForecastItemBinding
 import weatherView.domain.models.DailyForecast
 
 class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayForecastViewHolder>() {
 
     private var data: List<DailyForecast> = emptyList()
 
+    @SuppressLint("NotifyDataSetChanged")
     fun setData(data: List<DailyForecast>) {
         this.data = data
 
@@ -39,7 +36,7 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
     override fun getItemCount(): Int = data.size
 
     class DayForecastViewHolder(
-        private val binding: ForecastItemBinding
+        binding: ForecastItemBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val timeTextView: TextView = binding.dayForecastTime
@@ -49,7 +46,10 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
         fun setData(data: DailyForecast) {
             timeTextView.text = data.time
             temperatureTextView.text = data.temp
-            imageView.setImageDrawable(data.icon)
+
+            data.icon?.let { icon ->
+                imageView.setImageDrawable(icon)
+            }
         }
 
     }

@@ -33,6 +33,7 @@
                 android:id="@+id/week_forecast_item_icon"
                 android:layout_width="32.dp"
                 android:layout_height="32.dp"
+                android:contentDescription="@string/weather_view_header_empty_string"
                 android:scaleType="fitCenter"
                 android:src="@drawable/d116" />
 
@@ -55,7 +56,6 @@
             />
 
     </LinearLayout>
-
 
     <com.google.android.material.divider.MaterialDivider
         android:layout_width="match_parent"

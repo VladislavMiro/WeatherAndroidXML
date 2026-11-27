@@ -1,17 +1,17 @@
 package weatherView.presentation.adapters
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mainView.databinding.WeekForecastItemBinding
-import weatherView.domain.models.DailyForecast
 import weatherView.domain.models.WeekForecast
 
 class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.WeekForecastViewHolder>() {
 
     private var data: List<WeekForecast> = emptyList()
 
+    @SuppressLint("NotifyDataSetChanged")
     fun setData(data: List<WeekForecast>) {
         this.data = data
 
@@ -40,7 +40,7 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
     override fun getItemCount(): Int = data.size
 
     class WeekForecastViewHolder(
-        private val binding: WeekForecastItemBinding
+        binding: WeekForecastItemBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val dayTextView = binding.weekForecastItemWeekDayLabel
@@ -53,7 +53,10 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
             conditionTextView.text = data.condition
             temperatureTextView.text = data.temperature
 
-            iconImageView.setImageDrawable(data.icon)
+            data.icon?.let { icon ->
+                    iconImageView.setImageDrawable(icon)
+                }
+
         }
 
     }

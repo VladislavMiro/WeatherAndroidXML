@@ -32,5 +32,4 @@
         android:layout_height="wrap_content"
         android:text="@string/weather_view_header_empty_string" />
 
-
 </LinearLayout>

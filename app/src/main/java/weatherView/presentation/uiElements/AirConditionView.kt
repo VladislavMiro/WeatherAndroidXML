@@ -1,18 +1,11 @@
 package weatherView.presentation.uiElements
 
 import android.content.Context
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.drawable.Drawable
-import android.text.TextPaint
 import android.util.AttributeSet
 import android.view.LayoutInflater
-import android.view.View
 import android.widget.LinearLayout
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.mainView.R
 import com.example.mainView.databinding.AirConditionViewBinding
 import com.google.android.material.button.MaterialButton
 import weatherView.domain.models.AirCondition

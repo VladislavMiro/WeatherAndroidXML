@@ -1,19 +1,11 @@
 package weatherView.presentation.uiElements
 
 import android.content.Context
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.drawable.Drawable
-import android.icu.util.LocaleData
-import android.text.TextPaint
 import android.util.AttributeSet
 import android.view.LayoutInflater
-import android.view.View
 import android.widget.LinearLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.mainView.R
 import com.example.mainView.databinding.WeekForecastViewBinding
 import weatherView.domain.models.WeekForecast
 import weatherView.presentation.adapters.WeekForecastListAdapter

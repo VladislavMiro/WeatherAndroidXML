@@ -1,10 +1,7 @@
 package weatherView.presentation.uiElements
 
 import android.content.Context
-import android.content.res.Resources
-import android.graphics.drawable.Drawable
 import android.util.AttributeSet
-import android.util.Log
 import android.view.LayoutInflater
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -13,7 +10,7 @@ import androidx.core.content.ContextCompat
 import com.example.mainView.R
 import com.example.mainView.databinding.WeatherHeaderViewBinding
 import weatherView.domain.models.CurrentWeather
-import weatherView.domain.models.Weather
+import weatherView.domain.models.Symbols
 
 class WeatherHeaderView : LinearLayout {
 
@@ -42,11 +39,11 @@ class WeatherHeaderView : LinearLayout {
     fun setData(data: CurrentWeather) {
         locationTextView.text = data.location
         descriptionTextView.text = data.condition
-        temperature.text = data.temp
+        temperature.text
 
-        val icon = data.icon ?: ContextCompat.getDrawable(context, R.drawable.d113)
-
-        imageView.setImageDrawable(icon)
+        data.icon?.let { icon ->
+            imageView.setImageDrawable(icon)
+        }
     }
 
     private fun setupView(context: Context) {
