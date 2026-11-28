@@ -22,12 +22,4 @@ enum class AirConditionItems {
         UVIndex -> R.drawable.sun
     }
 
-    fun getSymbolResourceID(): Int = when (this) {
-        FeelsLike -> Symbols.celsius.getStringID()
-        Wind -> Symbols.metresPerSecond.getStringID()
-        ChanceOfRain -> Symbols.precent.getStringID()
-        UVIndex -> 0
-    }
-
-
 }

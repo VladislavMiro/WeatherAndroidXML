@@ -1,6 +1,6 @@
 package weatherView.domain.interfaces
 
-import weatherView.domain.models.Coordinates
+import weatherView.data.models.Coordinates
 
 interface ILocationService {
     suspend fun gerCurrentLocation(): Result<Coordinates>

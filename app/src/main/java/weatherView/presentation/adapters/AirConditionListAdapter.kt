@@ -46,16 +46,10 @@ class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.Air
         fun setData(data: AirCondition) {
             val title = data.title.getStringResourceID()
             val icon = data.title.getIconResourceID()
-            val symbolID = data.title.getSymbolResourceID()
-            var symbol = ""
-
-            if (symbolID != 0) {
-                symbol = resources.getString(symbolID)
-            }
 
             imageView.setImageResource(icon)
             titleTextView.text = resources.getString(title)
-            dataTextView.text = data.data + " " + symbol
+            dataTextView.text = data.data
         }
     }
 }

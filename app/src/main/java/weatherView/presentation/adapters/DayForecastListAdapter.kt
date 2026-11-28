@@ -1,6 +1,7 @@
 package weatherView.presentation.adapters
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -24,7 +25,7 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
         val inflater = LayoutInflater.from(parent.context)
         val itemBinding = ForecastItemBinding.inflate(inflater, parent, false)
 
-        return DayForecastViewHolder(itemBinding)
+        return DayForecastViewHolder(itemBinding, parent.context)
     }
 
     override fun onBindViewHolder(holder: DayForecastViewHolder, position: Int) {
@@ -36,7 +37,8 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
     override fun getItemCount(): Int = data.size
 
     class DayForecastViewHolder(
-        binding: ForecastItemBinding
+        binding: ForecastItemBinding,
+        private val context: Context
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val timeTextView: TextView = binding.dayForecastTime
@@ -48,7 +50,15 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
             temperatureTextView.text = data.temp
 
             data.icon?.let { icon ->
-                imageView.setImageDrawable(icon)
+                val iconID = context.resources.getIdentifier(
+                    icon,
+                    "drawable",
+                    context.packageName
+                )
+
+                if (iconID != 0) {
+                    imageView.setImageResource(iconID)
+                }
             }
         }
 

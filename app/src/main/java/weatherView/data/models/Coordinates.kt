@@ -1,4 +1,4 @@
-package weatherView.domain.models
+package weatherView.data.models
 
 data class Coordinates(
     val latitude: Double,

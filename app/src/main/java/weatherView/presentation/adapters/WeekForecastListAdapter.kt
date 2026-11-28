@@ -1,6 +1,7 @@
 package weatherView.presentation.adapters
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -25,7 +26,7 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
         val inflater = LayoutInflater.from(parent.context)
         val binding = WeekForecastItemBinding.inflate(inflater, parent, false)
 
-        return WeekForecastViewHolder(binding)
+        return WeekForecastViewHolder(binding, parent.context)
     }
 
     override fun onBindViewHolder(
@@ -40,11 +41,12 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
     override fun getItemCount(): Int = data.size
 
     class WeekForecastViewHolder(
-        binding: WeekForecastItemBinding
+        binding: WeekForecastItemBinding,
+        private val context: Context
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val dayTextView = binding.weekForecastItemWeekDayLabel
-        private val iconImageView = binding.weekForecastItemIcon
+        private val imageView = binding.weekForecastItemIcon
         private val conditionTextView = binding.weekForecastItemConditionLabel
         private val temperatureTextView = binding.weekForecastItemTempLabel
 
@@ -54,9 +56,17 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
             temperatureTextView.text = data.temperature
 
             data.icon?.let { icon ->
-                    iconImageView.setImageDrawable(icon)
+                val iconID = context.resources.getIdentifier(
+                    icon,
+                    "drawable",
+                    context.packageName
+                )
+
+                if (iconID != 0) {
+                    imageView.setImageResource(iconID)
                 }
 
+            }
         }
 
     }

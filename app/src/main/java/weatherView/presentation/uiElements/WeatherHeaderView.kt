@@ -6,11 +6,8 @@ import android.view.LayoutInflater
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.content.ContextCompat
-import com.example.mainView.R
 import com.example.mainView.databinding.WeatherHeaderViewBinding
 import weatherView.domain.models.CurrentWeather
-import weatherView.domain.models.Symbols
 
 class WeatherHeaderView : LinearLayout {
 
@@ -42,7 +39,15 @@ class WeatherHeaderView : LinearLayout {
         temperature.text = data.temp
 
         data.icon?.let { icon ->
-            imageView.setImageDrawable(icon)
+            val iconID = context.resources.getIdentifier(
+                icon,
+                "drawable",
+                context.packageName
+            )
+
+            if (iconID != 0) {
+                imageView.setImageResource(iconID)
+            }
         }
     }
 

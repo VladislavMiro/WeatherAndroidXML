@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable
 
 data class WeekForecast(
     val day: String,
-    val icon: Drawable?,
+    val icon: String?,
     val condition: String,
     val temperature: String
 )

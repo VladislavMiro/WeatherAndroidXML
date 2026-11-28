@@ -1,4 +1,4 @@
-package weatherView.data
+package weatherView.data.services
 
 import android.Manifest
 import android.content.Context
@@ -9,7 +9,7 @@ import com.google.android.gms.tasks.CancellationTokenSource
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
 import weatherView.domain.interfaces.ILocationService
-import weatherView.domain.models.Coordinates
+import weatherView.data.models.Coordinates
 import javax.inject.Inject
 import javax.inject.Singleton
 

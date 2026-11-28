@@ -17,6 +17,7 @@ okhttp = "5.5.1"
 swipeToRefresh = "1.2.0"
 locationSetvice = "21.4.0"
 coroutinesForPlayServices = "1.11.0"
+gson = "3.0.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -38,6 +39,7 @@ okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor",
 swipeToRefresh = { group = "androidx.swiperefreshlayout", name = "swiperefreshlayout", version.ref = "swipeToRefresh" }
 services_location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "locationSetvice" }
 coroutenes_play_services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutinesForPlayServices" }
+retrofit_gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "gson" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

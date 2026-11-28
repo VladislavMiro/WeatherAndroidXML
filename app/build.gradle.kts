@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
@@ -16,6 +18,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.example.weatherandroidxml"
         minSdk = 31
@@ -24,6 +30,19 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val properties = Properties()
+        val localPropertiesFile = project.rootProject.file("local.properties")
+
+        if (localPropertiesFile.exists()) {
+            properties.load(localPropertiesFile.inputStream())
+        }
+
+        val apiKey = properties.getProperty("WEATHER_API_KEY") ?: ""
+        val baseURL = properties.getProperty("BASE_URL") ?: ""
+
+        buildConfigField("String", "WEATHER_API_KEY", "\"$apiKey\"")
+        buildConfigField("String", "BASE_URL", "\"$baseURL\"")
     }
 
     buildTypes {
@@ -61,6 +80,7 @@ dependencies {
     implementation(libs.swipeToRefresh)
     implementation(libs.services.location)
     implementation(libs.coroutenes.play.services)
+    implementation(libs.retrofit.gson)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
