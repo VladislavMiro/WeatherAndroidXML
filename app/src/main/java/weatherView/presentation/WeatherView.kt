@@ -1,17 +1,29 @@
 package weatherView.presentation
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.example.mainView.R
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import weatherView.presentation.uiElements.WeatherHeaderView
 import com.example.mainView.databinding.FragmentWeatherViewBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
 import weatherView.domain.models.AirCondition
 import weatherView.domain.models.AirConditionItems
 import weatherView.domain.models.CurrentWeather
@@ -22,8 +34,8 @@ import weatherView.presentation.uiElements.AirConditionView
 import weatherView.presentation.uiElements.DayForecastView
 import weatherView.presentation.uiElements.WeekForecastView
 
+@AndroidEntryPoint
 class WeatherView : Fragment() {
-
     private lateinit var binding: FragmentWeatherViewBinding
     private lateinit var headerView: WeatherHeaderView
     private lateinit var dayForecastView: DayForecastView
@@ -32,10 +44,18 @@ class WeatherView : Fragment() {
     private lateinit var swipeRefreshLayout: SwipeRefreshLayout
     private lateinit var contentContainer: View
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    private val requestPermission = ActivityResultContracts.RequestMultiplePermissions()
+    private val permissionLauncher = registerForActivityResult(requestPermission) { permissions ->
+        val isFineLocation = permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true
+        val isCoarseLocation = permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        val isGranted = isFineLocation || isCoarseLocation
 
+        if (isGranted) {
+            viewModel.requestData()
+        }
     }
+
+    private val viewModel: WeatherViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -48,46 +68,9 @@ class WeatherView : Fragment() {
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        val data = Weather(
-            current = CurrentWeather(
-                icon = null,
-                temp = "40",
-                condition = "Cloudy",
-                location = "Moscow"
-            ),
-            dailyForecast = listOf(
-                DailyForecast(time = "00:00", temp = "12", icon = null),
-                DailyForecast(time = "00:00", temp = "12", icon = null),
-                DailyForecast(time = "00:00", temp = "12", icon = null),
-                DailyForecast(time = "00:00", temp = "12", icon = null),
-                DailyForecast(time = "00:00", temp = "12", icon = null),
-                DailyForecast(time = "00:00", temp = "12", icon = null)
-            ),
-
-            weekForecast = listOf(
-                WeekForecast(day = "Monday", temperature = "13", icon = null, condition = "Cloudy"),
-                WeekForecast(day = "Tuesday", temperature = "13", icon = null, condition = "Rainy"),
-                WeekForecast(day = "Wednesday", temperature = "13", icon = null, condition = "Snowy"),
-                WeekForecast(day = "Thursday", temperature = "13", icon = null, condition = "Partly rainy"),
-                WeekForecast(day = "Friday", temperature = "13", icon = null, condition = "Cloudy"),
-                WeekForecast(day = "Saturday", temperature = "13", icon = null, condition = "Cloudy"),
-                WeekForecast(day = "Sunday", temperature = "13", icon = null, condition = "Cloudy")
-            ),
-
-            airCondition = listOf(
-                AirCondition(title = AirConditionItems.FeelsLike, data = "5"),
-                AirCondition(title = AirConditionItems.Wind, data = "5"),
-                AirCondition(title = AirConditionItems.ChanceOfRain, data = "5"),
-                AirCondition(title = AirConditionItems.UVIndex, data = "5"),
-            )
-        )
-
-        headerView.setData(data.current)
-        dayForecastView.setData(data.dailyForecast)
-        weekForecastView.setData(data.weekForecast)
-        airConditionView.setData(data.airCondition)
+    override fun onStart() {
+        super.onStart()
+        checkPermissionsAndRequestData()
     }
 
     private fun setupFragment() {
@@ -102,7 +85,12 @@ class WeatherView : Fragment() {
             println("click works")
         }
 
+        swipeRefreshLayout.setOnRefreshListener {
+            viewModel.requestData()
+        }
+
         setupSwipeToRefreshLayout()
+        bindings()
     }
 
     private fun setupSwipeToRefreshLayout() {
@@ -120,4 +108,83 @@ class WeatherView : Fragment() {
             windowInsets
         }
     }
- }
+
+    private fun bindings() {
+        lifecycleScope.launch {
+            viewModel.state
+                .collect { state ->
+                    when (state) {
+                        is WeatherViewUIState.Error -> {
+                            showError(state.message)
+                        }
+                        WeatherViewUIState.Loading -> {
+                            isLoading()
+                        }
+                        is WeatherViewUIState.LoadingSuccess -> {
+                            updateData(state.data)
+                        }
+                    }
+                }
+        }
+
+    }
+
+    private fun showError(message: String) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.alert_error_title)
+            .setMessage(message)
+            .setCancelable(false)
+            .setPositiveButton("OK") { dialog, _ ->
+                swipeRefreshLayout.isRefreshing = false
+                airConditionView.setButtonInactive(false)
+
+                dialog.dismiss()
+            }.show()
+    }
+
+    private fun isLoading() {
+        swipeRefreshLayout.post {
+            swipeRefreshLayout.isRefreshing = true
+
+        }
+
+        airConditionView.setButtonInactive(true)
+    }
+
+    private fun updateData(data: Weather) {
+        swipeRefreshLayout.isRefreshing = false
+        airConditionView.setButtonInactive(false)
+
+        headerView.setData(data.current)
+        dayForecastView.setData(data.dailyForecast)
+        weekForecastView.setData(data.weekForecast)
+        airConditionView.setData(data.airCondition)
+    }
+
+    private fun checkPermissionsAndRequestData() {
+        val fineLocation = ContextCompat.checkSelfPermission(
+            requireContext(),
+            Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
+
+        val coarseLocations = ContextCompat.checkSelfPermission(
+            requireContext(),
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (fineLocation || coarseLocations) {
+            viewModel.requestData()
+        } else {
+            showPermissionsRequest()
+        }
+    }
+
+    fun showPermissionsRequest() {
+        permissionLauncher.launch(
+            arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION)
+        )
+    }
+
+  }

@@ -17,4 +17,5 @@
     <string name="precent" translatable="false">%</string>
     <string name="celsius_symbol" translatable="false">°</string>
     <string name="metresPerSecond">m/s</string>
+    <string name="alert_error_title">Error</string>
 </resources>

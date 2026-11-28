@@ -39,6 +39,10 @@ class AirConditionView : LinearLayout {
         adapter.setData(data)
     }
 
+    fun setButtonInactive(isInactive: Boolean) {
+        seeMoreButton.isEnabled = !isInactive
+    }
+
     fun onClickSeeMoreButton(handler: () -> Unit) {
         seeMoreButton.setOnClickListener {
             handler()

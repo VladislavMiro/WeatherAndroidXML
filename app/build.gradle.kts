@@ -59,6 +59,8 @@ dependencies {
     implementation(libs.retrofit.converter.kotlinx)
     implementation(libs.okhttp.logging)
     implementation(libs.swipeToRefresh)
+    implementation(libs.services.location)
+    implementation(libs.coroutenes.play.services)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
