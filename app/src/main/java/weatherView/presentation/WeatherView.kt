@@ -92,6 +92,8 @@ class WeatherView : Fragment() {
 
     private fun setupSwipeToRefreshLayout() {
         ViewCompat.setOnApplyWindowInsetsListener(contentContainer) { view, windowInsets ->
+            val density = resources.displayMetrics.density
+            val triggerUpdateDensity = (120 * density).toInt()
             val topInset = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars()).top
 
             view.updatePadding(top = topInset)
@@ -101,6 +103,8 @@ class WeatherView : Fragment() {
                 topInset,
                 topInset + 120
             )
+
+            swipeRefreshLayout.setDistanceToTriggerSync(triggerUpdateDensity)
 
             windowInsets
         }
