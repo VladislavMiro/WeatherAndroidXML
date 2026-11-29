@@ -1,7 +1,5 @@
 package weatherView.domain.models
 
-import android.graphics.drawable.Drawable
-
 data class CurrentWeather(
     val icon: String?,
     val temp: String,

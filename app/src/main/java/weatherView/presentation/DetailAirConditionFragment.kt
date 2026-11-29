@@ -7,15 +7,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.navGraphViewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.mainView.R
 import com.example.mainView.databinding.FragmentDetailAirConditionBinding
-import com.example.mainView.databinding.FragmentWeatherViewBinding
 import dagger.hilt.android.AndroidEntryPoint
 import weatherView.presentation.adapters.DetailAirConditionListAdapter
 import weatherView.presentation.uiElements.WeatherHeaderView
@@ -31,11 +27,6 @@ class DetailAirConditionFragment : Fragment() {
     private val adapter = DetailAirConditionListAdapter()
 
     private val viewModel: WeatherViewModel by activityViewModels()
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View {

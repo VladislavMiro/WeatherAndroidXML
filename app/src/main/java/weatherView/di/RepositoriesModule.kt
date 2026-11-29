@@ -1,6 +1,5 @@
 package weatherView.di
 
-import androidx.annotation.BinderThread
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

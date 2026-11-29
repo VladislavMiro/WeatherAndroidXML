@@ -17,7 +17,6 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import javax.inject.Inject
-import javax.inject.Singleton
 import kotlin.math.roundToInt
 
 class WeatherMapper @Inject constructor() {

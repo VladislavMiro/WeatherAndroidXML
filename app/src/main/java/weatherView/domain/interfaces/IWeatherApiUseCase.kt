@@ -1,6 +1,5 @@
 package weatherView.domain.interfaces
 
-import Core.data.dto.WeatherDTO
 import weatherView.domain.models.Weather
 
 interface IWeatherApiUseCase {

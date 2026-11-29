@@ -1,3 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -12,8 +14,8 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/WeatherViewTitle"
-        android:text="@string/week_forecast_title"/>
+        android:text="@string/week_forecast_title"
+        style="@style/WeatherViewTitle" />
     
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/week_forecast_list"
@@ -30,6 +32,6 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/week_forecast_item"
         tools:itemCount="7"
-        tools:orientation="vertical"/>
+        tools:orientation="vertical" />
 
 </LinearLayout>

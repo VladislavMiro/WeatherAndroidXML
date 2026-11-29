@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -18,8 +19,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minWidth="100.dp"
-            style="@style/WeekForecastItemLabels"
-            android:text="@string/weather_view_header_empty_string"/>
+            android:text="@string/weather_view_header_empty_string"
+            style="@style/WeekForecastItemLabels" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -42,8 +43,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingHorizontal="5.dp"
-                style="@style/WeekForecastItemLabels"
-                android:text="@string/weather_view_header_empty_string"/>
+                android:text="@string/weather_view_header_empty_string"
+                style="@style/WeekForecastItemLabels" />
 
         </LinearLayout>
 
@@ -51,16 +52,14 @@
             android:id="@+id/week_forecast_item_temp_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/WeekForecastItemLabels"
             android:text="@string/week_forecast_empty_temp_label"
-            />
+            style="@style/WeekForecastItemLabels" />
 
     </LinearLayout>
 
     <com.google.android.material.divider.MaterialDivider
         android:layout_width="match_parent"
         android:layout_height="1.dp"
-        android:foreground="@color/secondFont"
-        />
+        android:foreground="@color/secondFont" />
 
 </LinearLayout>
