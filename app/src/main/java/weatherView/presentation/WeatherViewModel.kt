@@ -34,6 +34,7 @@ class WeatherViewModel @Inject constructor(
     private val _state = MutableSharedFlow<WeatherViewUIState>()
 
     val state = _state.asSharedFlow()
+    var data: Weather? = null
 
     fun requestData() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -41,8 +42,9 @@ class WeatherViewModel @Inject constructor(
             _state.emit(WeatherViewUIState.Loading)
 
             weatherApiUseCase.getWeather()
-                .onSuccess { data ->
-                    _state.emit(WeatherViewUIState.LoadingSuccess(data))
+                .onSuccess { response ->
+                    data = response
+                    _state.emit(WeatherViewUIState.LoadingSuccess(response))
                 }.onFailure { error ->
                     _state.emit(WeatherViewUIState.Error(error.message.toString()))
                 }

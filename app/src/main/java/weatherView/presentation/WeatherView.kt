@@ -15,8 +15,12 @@ import com.example.mainView.R
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.NavController
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.navGraphViewModels
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import weatherView.presentation.uiElements.WeatherHeaderView
 import com.example.mainView.databinding.FragmentWeatherViewBinding
@@ -43,6 +47,7 @@ class WeatherView : Fragment() {
     private lateinit var airConditionView: AirConditionView
     private lateinit var swipeRefreshLayout: SwipeRefreshLayout
     private lateinit var contentContainer: View
+    private lateinit var navigationController: NavController
 
     private val requestPermission = ActivityResultContracts.RequestMultiplePermissions()
     private val permissionLauncher = registerForActivityResult(requestPermission) { permissions ->
@@ -55,7 +60,7 @@ class WeatherView : Fragment() {
         }
     }
 
-    private val viewModel: WeatherViewModel by viewModels()
+    private val viewModel: WeatherViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -74,6 +79,8 @@ class WeatherView : Fragment() {
     }
 
     private fun setupFragment() {
+        navigationController = findNavController()
+
         headerView = binding.weatherHeaderView
         dayForecastView = binding.dayForecast
         weekForecastView = binding.weekForecast
@@ -82,7 +89,7 @@ class WeatherView : Fragment() {
         contentContainer = binding.contentContainer
 
         airConditionView.onClickSeeMoreButton {
-            println("click works")
+            navigationController.navigate(R.id.present_detail_air_condition_fragment)
         }
 
         swipeRefreshLayout.setOnRefreshListener {

@@ -14,8 +14,14 @@
     <string name="wind">Wind</string>
     <string name="chance_of_rain">Chance of rain</string>
     <string name="uv_index">UV index</string>
-    <string name="precent" translatable="false">%</string>
-    <string name="celsius_symbol" translatable="false">°</string>
-    <string name="metresPerSecond">m/s</string>
+    <string name="min_temp">Min temperature</string>
+    <string name="max_temp">Max temperature</string>
+    <string name="chance_of_snow">Chance of snow</string>
+    <string name="humidity">Humidity</string>
+    <string name="visibility">Visibility</string>
+    <string name="precipitation">Precipitation</string>
+    <string name="pressure">Pressure</string>
+    <string name="gust">Gust</string>
     <string name="alert_error_title">Error</string>
+    <string name="tool_bar_back_button">Back</string>
 </resources>

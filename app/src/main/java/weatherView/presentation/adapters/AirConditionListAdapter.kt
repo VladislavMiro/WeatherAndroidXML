@@ -13,10 +13,13 @@ import weatherView.domain.models.AirCondition
 class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.AirConditionListViewHolder>() {
 
     private var data: List<AirCondition> = emptyList()
-
+    private var count: Int = 0
     @SuppressLint("NotifyDataSetChanged")
     fun setData(data: List<AirCondition>) {
         this.data = data
+
+        count = if (data.isEmpty()) 0 else 4
+
         notifyDataSetChanged()
     }
 
@@ -33,7 +36,7 @@ class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.Air
         holder.setData(item)
     }
 
-    override fun getItemCount(): Int = data.size
+    override fun getItemCount(): Int = count
 
     class AirConditionListViewHolder(
         binding: AirConditionItemBinding,

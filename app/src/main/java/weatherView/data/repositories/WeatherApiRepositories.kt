@@ -1,6 +1,7 @@
 package weatherView.data.repositories
 
 import Core.data.IWeatherAPIService
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import weatherView.data.mappers.WeatherMapper
@@ -21,6 +22,9 @@ class WeatherApiRepository @Inject constructor(
         return withContext(Dispatchers.IO) {
             try {
                 val data = networkService.getWeather(coordinates)
+
+                Log.i("NetworkService response:", data.toString())
+
                 val mappedDara = mapper.mapToDomain(data)
 
                 Result.success(mappedDara)

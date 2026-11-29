@@ -12,6 +12,14 @@
     <string name="wind">Ветер</string>
     <string name="chance_of_rain">Вероятность дождя</string>
     <string name="uv_index">УФ индекс</string>
-    <string name="metresPerSecond">м/с</string>
+    <string name="min_temp">Мин. температура</string>
+    <string name="max_temp">Макс. температура</string>
+    <string name="chance_of_snow">Вероятность снега</string>
+    <string name="humidity">Влажность воздуха</string>
+    <string name="visibility">Видимость</string>
+    <string name="precipitation">Осадки</string>
+    <string name="pressure">Атмосферное давление</string>
+    <string name="gust">Порывы ветра</string>
     <string name="alert_error_title">Ошибка</string>
+    <string name="tool_bar_back_button">Назад</string>
 </resources>

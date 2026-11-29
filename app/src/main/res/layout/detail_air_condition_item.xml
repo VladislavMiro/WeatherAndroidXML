@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="14.dp">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="0.dp"
+        android:layout_height="0.dp"
+        app:contentPadding="16.dp"
+        app:cardBackgroundColor="@color/secondBackground"
+        app:cardCornerRadius="16.dp"
+        app:layout_constraintDimensionRatio="H,4:3"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/image_view"
+                    android:layout_width="14.dp"
+                    android:layout_height="14.dp"
+                    android:layout_marginEnd="8.dp"
+                    android:contentDescription="@string/weather_view_header_empty_string"
+                    android:scaleType="fitCenter"
+                    app:tint="@color/secondFont"
+                    android:src="@drawable/temperature" />
+
+                <TextView
+                    android:id="@+id/detail_air_condition_item_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/secondFont"
+                    android:maxLines="1"
+                    android:textSize="12.sp"
+                    android:autoSizeMinTextSize="10.sp"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="12.sp"
+                    android:textAlignment="textStart"
+                    android:textStyle="bold"
+                    android:text="@string/weather_view_header_empty_string" />
+
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/detail_air_condition_item_data_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/font"
+                android:autoSizeMinTextSize="24.sp"
+                android:maxLines="1"
+                android:textSize="32.sp"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMaxTextSize="32.sp"
+                android:textStyle="normal"
+                android:textAlignment="textStart"
+                android:text="@string/weather_view_header_empty_string" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -7,7 +7,18 @@
     <fragment
         android:id="@+id/currentTabFragment"
         android:name="weatherView.presentation.WeatherView"
-        android:label="@string/current_tab_bar_item"/>
+        android:label="@string/current_tab_bar_item">
+
+        <action
+            android:id="@+id/present_detail_air_condition_fragment"
+            app:destination="@+id/detail_air_condition_fragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/detail_air_condition_fragment"
+        android:name="weatherView.presentation.DetailAirConditionFragment"
+        android:label="Air Condition"/>
 
     <fragment
         android:id="@+id/listTabFragment"

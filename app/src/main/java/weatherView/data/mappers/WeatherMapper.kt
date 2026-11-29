@@ -96,12 +96,28 @@ class WeatherMapper @Inject constructor() {
         val wind = formatDataWithMetrePerSecond(data.current.wind)
         val chanceOfRain = formatDataWithPercent(data.forecast.forecastDay.first().day.chanceOfRain)
         val uv = data.current.uv.roundToInt().toString()
+        val maxTemp = formatTemperatureCelsius(data.forecast.forecastDay.first().day.maxTemp)
+        val minTemp = formatTemperatureCelsius(data.forecast.forecastDay.first().day.minTemp)
+        val chanceOfSnow = formatDataWithPercent(data.forecast.forecastDay.first().day.chanceOfShow)
+        val humidity = formatDataWithPercent(data.current.humidity)
+        val visibility = formatDataWithKm(data.current.visKm)
+        val precipitation = formatDataWithMm(data.current.precip)
+        val pressure = formatDataWithHpa(data.current.pressure)
+        val gust = formatDataWithMetrePerSecond(data.current.gust)
 
         return listOf(
             AirCondition(title = AirConditionItems.FeelsLike, data = feelsLike),
             AirCondition(title = AirConditionItems.Wind, data = wind),
             AirCondition(title = AirConditionItems.ChanceOfRain, data = chanceOfRain),
-            AirCondition(title = AirConditionItems.UVIndex, data = uv)
+            AirCondition(title = AirConditionItems.UVIndex, data = uv),
+            AirCondition(title = AirConditionItems.MaxTemperature, data = maxTemp),
+            AirCondition(title = AirConditionItems.MinTemperature, data = minTemp),
+            AirCondition(title = AirConditionItems.ChanceOfSnow, data = chanceOfSnow),
+            AirCondition(title = AirConditionItems.Humidity, data = humidity),
+            AirCondition(title = AirConditionItems.Visibility, data = visibility),
+            AirCondition(title = AirConditionItems.Precipitation, data = precipitation),
+            AirCondition(title = AirConditionItems.Pressure, data = pressure),
+            AirCondition(title = AirConditionItems.Gust, data = gust),
         )
     }
 
@@ -114,6 +130,24 @@ class WeatherMapper @Inject constructor() {
     private fun formatDataWithPercent(data: Int): String {
         return  measureFormater.formatMeasures(
             Measure(data, MeasureUnit.PERCENT)
+        )
+    }
+
+    private fun formatDataWithKm(data: Float): String {
+        return  measureFormater.formatMeasures(
+            Measure(data.roundToInt(), MeasureUnit.KILOMETER)
+        )
+    }
+
+    private fun formatDataWithHpa(data: Float): String {
+        return  measureFormater.formatMeasures(
+            Measure(data.roundToInt(), MeasureUnit.HECTOPASCAL)
+        )
+    }
+
+    private fun formatDataWithMm(data: Float): String {
+        return  measureFormater.formatMeasures(
+            Measure(data.roundToInt(), MeasureUnit.MILLIMETER)
         )
     }
 
