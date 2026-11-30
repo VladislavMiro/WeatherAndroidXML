@@ -18,6 +18,7 @@ swipeToRefresh = "1.2.0"
 locationSetvice = "21.4.0"
 coroutinesForPlayServices = "1.11.0"
 gson = "3.0.0"
+roomVersion = "3.0.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -40,6 +41,8 @@ swipeToRefresh = { group = "androidx.swiperefreshlayout", name = "swiperefreshla
 services_location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "locationSetvice" }
 coroutenes_play_services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutinesForPlayServices" }
 retrofit_gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "gson" }
+room_runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "roomVersion" }
+room_compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "roomVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

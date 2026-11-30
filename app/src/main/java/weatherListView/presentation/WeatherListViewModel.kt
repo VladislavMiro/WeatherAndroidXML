@@ -4,7 +4,6 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.scopes.ViewModelScoped
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -14,20 +13,25 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import weatherListView.domain.Region
 import weatherListView.domain.interfaces.IFetchLocationsUseCase
-import weatherView.presentation.WeatherViewUIState
+import weatherListView.domain.interfaces.IInsertCoordinatesUseCase
+import weatherListView.domain.interfaces.ILoadCoordinatesUseCase
+import weatherListView.domain.models.LocationWeather
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 @HiltViewModel
 class WeatherListViewModel @Inject constructor(
-    private val locationListUseCase: IFetchLocationsUseCase
+    private val locationListUseCase: IFetchLocationsUseCase,
+    private val insertCoordinatesUseCase: IInsertCoordinatesUseCase,
+    private val loadCoordinatesUseCase: ILoadCoordinatesUseCase
 ) : ViewModel() {
 
     private val searchLocationQuery = MutableSharedFlow<String>()
     private val _state = MutableSharedFlow<WeatherListViewUIState>()
 
     private var locations: List<Region> = emptyList()
+    private var locationWeather: List<LocationWeather> = emptyList()
 
     val state = _state.asSharedFlow()
 
@@ -47,7 +51,16 @@ class WeatherListViewModel @Inject constructor(
 
     fun selectLocationAt(index: Int) {
         val item = locations[index]
-        Log.i("WeatherListViewModel. Location selected:", item.toString())
+
+        viewModelScope.launch {
+            insertCoordinatesUseCase.insert(item)
+                .onSuccess {
+                    Log.i("WeatherListViewModel.", "Insertion in data base is successful.")
+                }.onFailure { error ->
+                    val message = error.localizedMessage ?: "Unknow error"
+                    Log.e("WeatherListViewModel. Insertion in data base error:", message)
+                }
+        }
     }
 
     private fun bindings() {
@@ -58,6 +71,19 @@ class WeatherListViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .collect { query ->
                     fetchLocations(query)
+                }
+        }
+
+        viewModelScope.launch {
+            loadCoordinatesUseCase.loadLocations()
+                .collect { item ->
+                    locationWeather = item.map { LocationWeather(
+                        temperature = "Test",
+                        location = "Test",
+                        coordinates = it
+                    ) }
+
+                    _state.emit(WeatherListViewUIState.LocationWeatherFetched(locationWeather))
                 }
         }
     }

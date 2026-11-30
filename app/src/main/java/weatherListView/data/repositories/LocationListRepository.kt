@@ -1,4 +1,4 @@
-package weatherListView.data
+package weatherListView.data.repositories
 
 import Core.data.ILocationApiService
 import kotlinx.coroutines.Dispatchers

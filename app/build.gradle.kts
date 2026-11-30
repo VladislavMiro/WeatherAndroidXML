@@ -81,6 +81,8 @@ dependencies {
     implementation(libs.services.location)
     implementation(libs.coroutenes.play.services)
     implementation(libs.retrofit.gson)
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)

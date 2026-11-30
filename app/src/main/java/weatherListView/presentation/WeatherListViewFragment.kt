@@ -21,6 +21,7 @@ import com.google.android.material.search.SearchView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import weatherListView.domain.Region
+import weatherListView.domain.models.LocationWeather
 import weatherListView.presentation.adapters.SearchViewListAdapter
 import weatherListView.presentation.adapters.WeatherListViewAdapter
 
@@ -112,6 +113,9 @@ class WeatherListViewFragment : Fragment() {
                         is WeatherListViewUIState.LocationsFetched -> {
                             setLocations(state.locations)
                         }
+                        is WeatherListViewUIState.LocationWeatherFetched -> {
+                            setWeatherList(state.data)
+                        }
                     }
                 }
         }
@@ -120,6 +124,10 @@ class WeatherListViewFragment : Fragment() {
 
     private fun setLocations(data: List<Region>) {
         searchViewListAdapter?.setData(data)
+    }
+
+    private fun setWeatherList(data: List<LocationWeather>) {
+        weatherListAdapter?.setData(data)
     }
 
     private fun cleanUpFragment() {
