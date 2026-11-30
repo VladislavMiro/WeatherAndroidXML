@@ -8,6 +8,38 @@
     <style name="CustomActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@android:color/transparent</item>
     </style>
+    
+    <style name="CustomSearchBar" parent="Widget.Material3.SearchBar">
+        <item name="android:textAppearance">@style/CustomSearchBarText</item>
+        <item name="backgroundTint">@color/secondBackground</item>
+        <item name="navigationIconTint">@color/font</item>
+    </style>
+
+    <style name="CustomSearchBarText" parent="TextAppearance.Material3.SearchBar">
+        <item name="android:textColor">@color/font</item>
+        <item name="android:textColorHint">@color/font</item>
+    </style>
+
+    <style name="CustomSearchView" parent="Widget.Material3.SearchView">
+        <item name="android:textAppearance">@style/CustomSearchViewTextAppearance</item>
+        <item name="backgroundTint">@color/background</item>
+        <item name="materialThemeOverlay">@style/CustomSearchViewThemeOverlay</item>
+        <item name="android:theme">@style/CustomSearchViewToolBarStyle</item>
+    </style>
+
+    <style name="CustomSearchViewTextAppearance" parent="TextAppearance.Material3.SearchView">
+        <item name="android:textColor">@color/font</item>
+        <item name="android:textColorHint">@color/font</item>
+    </style>
+
+    <style name="CustomSearchViewThemeOverlay" parent="">
+        <item name="colorOutline">@color/font</item>
+    </style>
+
+    <style name="CustomSearchViewToolBarStyle" parent="ThemeOverlay.AppCompat.ActionBar">
+        <item name="colorOnSurface">@color/font</item>
+        <item name="tint">@color/font</item>
+    </style>
 
     <style name="Theme.WeatherAndroidXML" parent="Base.Theme.WeatherAndroidXML" />
 </resources>

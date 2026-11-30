@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="16.dp"
+    android:layout_marginBottom="10.dp"
+    app:strokeWidth="0.dp"
+    app:cardBackgroundColor="@color/secondBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:layout_margin="10.dp"
+        android:gravity="center">
+
+        <LinearLayout
+            android:layout_width="0.dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_weight="1"
+            android:gravity="start">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/weather_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/font"
+                android:textStyle="bold"
+                android:textSize="36.sp"
+                android:text="@string/weather_view_header_empty_string"
+                android:layout_gravity="start"/>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/location_name_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/font"
+                android:textStyle="bold"
+                android:textSize="16.sp"
+                android:text="@string/weather_view_header_empty_string" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/image_view"
+            android:layout_width="80.dp"
+            android:layout_height="80dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/weather_view_header_empty_string"
+            android:src="@drawable/d113" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

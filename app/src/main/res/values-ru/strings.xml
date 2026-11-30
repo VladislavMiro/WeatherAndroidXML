@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Weather</string>
+
     <string name="hello_blank_fragment">Привет</string>
     <string name="current_tab_bar_item">Текущая</string>
     <string name="list_tab_bar_item">Список</string>
@@ -22,4 +22,5 @@
     <string name="gust">Порывы ветра</string>
     <string name="alert_error_title">Ошибка</string>
     <string name="tool_bar_back_button">Назад</string>
+    <string name="search_view_title">Поиск</string>
 </resources>

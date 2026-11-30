@@ -24,7 +24,7 @@
 
     <fragment
         android:id="@+id/listTabFragment"
-        android:name="mainView.presentation.emptyFragments.EmptyFragment2"
+        android:name="weatherListView.presentation.WeatherListViewFragment"
         android:label="@string/list_tab_bar_item" />
 
 </navigation>
