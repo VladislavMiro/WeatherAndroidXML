@@ -25,7 +25,6 @@ object NetworkServiceModule {
     }
 
     @Provides
-    @Singleton
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
         return Retrofit.Builder()
             .baseUrl(BuildConfig.BASE_URL)
@@ -38,6 +37,12 @@ object NetworkServiceModule {
     @Singleton
     fun provideWeatherApiService(retrofit: Retrofit): IWeatherAPIService {
         return retrofit.create(IWeatherAPIService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideLocationApiService(retrofit: Retrofit): ILocationApiService {
+        return retrofit.create(ILocationApiService::class.java)
     }
 
 }

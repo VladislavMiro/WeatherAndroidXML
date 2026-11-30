@@ -1,5 +1,6 @@
 package weatherListView.presentation
 
+import android.location.Location
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -7,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.widget.doOnTextChanged
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -16,13 +18,17 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mainView.databinding.FragmentWeatherListViewBinding
 import com.google.android.material.search.SearchBar
 import com.google.android.material.search.SearchView
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import weatherListView.domain.Region
 import weatherListView.presentation.adapters.SearchViewListAdapter
 import weatherListView.presentation.adapters.WeatherListViewAdapter
 
+@AndroidEntryPoint
 class WeatherListViewFragment : Fragment() {
 
     private lateinit var binding: FragmentWeatherListViewBinding
+    private val viewModel: WeatherListViewModel by viewModels()
     private var searchViewListAdapter: SearchViewListAdapter? = SearchViewListAdapter()
     private var weatherListAdapter: WeatherListViewAdapter? = WeatherListViewAdapter()
 
@@ -35,6 +41,11 @@ class WeatherListViewFragment : Fragment() {
         setupFragment()
 
         return binding.root
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        cleanUpFragment()
     }
 
     fun setupFragment() {
@@ -56,16 +67,12 @@ class WeatherListViewFragment : Fragment() {
     fun bindings() {
 
         binding.swipeRefresh.setOnRefreshListener {
-            
+
         }
 
         binding.searchView.editText.doOnTextChanged { text, _, _, _ ->
             text.let {
-                if (text.toString().isEmpty()) {
-                    Log.i("Search view text is editing: ", "is empty")
-                } else {
-                    Log.i("Search view text is editing: ", it.toString())
-                }
+                viewModel.setSearchBarText(it.toString())
             }
         }
 
@@ -74,7 +81,7 @@ class WeatherListViewFragment : Fragment() {
 
                 searchViewListAdapter?.clickListener?.collect { position ->
 
-                    Log.i("SearchView:", "item selected $position")
+                    viewModel.selectLocationAt(position)
 
                     binding.searchView.hide()
                 }
@@ -86,22 +93,36 @@ class WeatherListViewFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
 
                 weatherListAdapter?.selectedItemListener?.collect { position ->
-                    Log.i("WeatherListView:", "iem selected $position")
+
                 }
 
             }
         }
 
+        lifecycleScope.launch {
+            viewModel.state
+                .collect { state ->
+                    when (state) {
+                        is WeatherListViewUIState.Error -> {
 
+                        }
+                        WeatherListViewUIState.Loading -> {
+
+                        }
+                        is WeatherListViewUIState.LocationsFetched -> {
+                            setLocations(state.locations)
+                        }
+                    }
+                }
+        }
 
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        cleanUpFragment()
+    private fun setLocations(data: List<Region>) {
+        searchViewListAdapter?.setData(data)
     }
 
-    fun cleanUpFragment() {
+    private fun cleanUpFragment() {
         binding.searchViewList.adapter = null
         binding.weatherList.adapter = null
 
