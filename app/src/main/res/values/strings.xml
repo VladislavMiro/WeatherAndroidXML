@@ -25,4 +25,9 @@
     <string name="alert_error_title">Error</string>
     <string name="tool_bar_back_button">Back</string>
     <string name="search_view_title">Search</string>
+    <string name="edit_menu_button_title">Edit</string>
+    <string name="delete_item_dialog_title">Delete item?</string>
+    <string name="delete_item_dialog_message">Are you sure you want to delete the item?</string>
+    <string name="delete_button_title">Delete</string>
+    <string name="cancel_button_title">Cancel</string>
 </resources>

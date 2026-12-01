@@ -10,12 +10,7 @@ class InsertCoordinatesUseCase @Inject constructor(
     private val repository: IStorageManagerRepository
 ) : IInsertCoordinatesUseCase {
 
-    override suspend fun insert(data: Region): Result<Unit> {
-        val data = CoordinatesDomain(
-            lon = data.lon,
-            lat = data.lat,
-        )
-
+    override suspend fun insert(data: CoordinatesDomain): Result<Unit> {
         try {
             repository.insert(data)
 

@@ -12,9 +12,11 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import weatherListView.domain.Region
+import weatherListView.domain.interfaces.IDeleteCoordinatesUseCase
 import weatherListView.domain.interfaces.IFetchLocationsUseCase
 import weatherListView.domain.interfaces.IInsertCoordinatesUseCase
 import weatherListView.domain.interfaces.ILoadCoordinatesUseCase
+import weatherListView.domain.models.CoordinatesDomain
 import weatherListView.domain.models.LocationWeather
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
@@ -24,7 +26,8 @@ import kotlin.time.Duration.Companion.milliseconds
 class WeatherListViewModel @Inject constructor(
     private val locationListUseCase: IFetchLocationsUseCase,
     private val insertCoordinatesUseCase: IInsertCoordinatesUseCase,
-    private val loadCoordinatesUseCase: ILoadCoordinatesUseCase
+    private val loadCoordinatesUseCase: ILoadCoordinatesUseCase,
+    private val deleteCoordinatesUseCase: IDeleteCoordinatesUseCase
 ) : ViewModel() {
 
     private val searchLocationQuery = MutableSharedFlow<String>()
@@ -51,14 +54,40 @@ class WeatherListViewModel @Inject constructor(
 
     fun selectLocationAt(index: Int) {
         val item = locations[index]
+        val data = CoordinatesDomain(
+            lon = item.lon,
+            lat = item.lat,
+        )
 
         viewModelScope.launch {
-            insertCoordinatesUseCase.insert(item)
+            insertCoordinatesUseCase.insert(data)
                 .onSuccess {
                     Log.i("WeatherListViewModel.", "Insertion in data base is successful.")
                 }.onFailure { error ->
                     val message = error.localizedMessage ?: "Unknow error"
+
                     Log.e("WeatherListViewModel. Insertion in data base error:", message)
+
+                    _state.emit(WeatherListViewUIState.Error(message))
+                }
+        }
+    }
+
+    fun deleteItemAt(index: Int) {
+        val item = locationWeather[index]
+
+        viewModelScope.launch {
+            deleteCoordinatesUseCase.delete(item.coordinates)
+                .onSuccess {
+                    Log.i("WeatherListViewModel.", "Deletion from data base is successful.")
+
+                    _state.emit(WeatherListViewUIState.DeletionItemSuccessful(index))
+                }.onFailure { error ->
+                    val message = error.localizedMessage ?: "Unknow error"
+
+                    Log.e("WeatherListViewModel. Deletion from data base error:", message)
+
+                    _state.emit(WeatherListViewUIState.Error(message))
                 }
         }
     }

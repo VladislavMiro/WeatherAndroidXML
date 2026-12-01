@@ -2,7 +2,9 @@ package weatherListView.presentation.adapters
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mainView.databinding.WeatherListViewItemBinding
@@ -15,14 +17,22 @@ import weatherListView.domain.models.LocationWeather
 class WeatherListViewAdapter : RecyclerView.Adapter<WeatherListViewAdapter.WeatherListViewHolder>() {
 
     private val selectedItemFlow = MutableSharedFlow<Int>(extraBufferCapacity = 1)
+    private val deleteButtonFlow = MutableSharedFlow<Int>(extraBufferCapacity = 1)
     private var data: List<LocationWeather> = emptyList()
-
+    private var isEditMode = false
     val selectedItemListener = selectedItemFlow.asSharedFlow()
+    val deleteButtonClickListener = deleteButtonFlow.asSharedFlow()
 
     @SuppressLint("NotifyDataSetChanged")
     fun setData(data: List<LocationWeather>) {
         this.data = data
         notifyDataSetChanged()
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun setIsEditMode() {
+        isEditMode = !isEditMode
+        notifyItemRangeChanged(0, itemCount, editMode)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WeatherListViewHolder {
@@ -36,6 +46,14 @@ class WeatherListViewAdapter : RecyclerView.Adapter<WeatherListViewAdapter.Weath
         val data = this.data[position]
 
         holder.setData(data)
+    }
+
+    override fun onBindViewHolder(holder: WeatherListViewHolder, position: Int, payloads: MutableList<Any>) {
+        if (payloads.contains(editMode)) {
+            holder.showDeleteButton(isEditMode)
+        } else {
+            super.onBindViewHolder(holder, position, payloads)
+        }
     }
 
     override fun getItemCount(): Int = data.size
@@ -52,6 +70,14 @@ class WeatherListViewAdapter : RecyclerView.Adapter<WeatherListViewAdapter.Weath
                     selectedItemFlow.tryEmit(position)
                 }
             }
+
+            binding.deleteButton.setOnClickListener {
+                val position = bindingAdapterPosition
+
+                if (position != RecyclerView.NO_POSITION) {
+                    deleteButtonFlow.tryEmit(position)
+                }
+            }
         }
 
         fun setData(data: LocationWeather) {
@@ -59,6 +85,45 @@ class WeatherListViewAdapter : RecyclerView.Adapter<WeatherListViewAdapter.Weath
             binding.locationNameTextView.text = data.location
         }
 
+        fun showDeleteButton(isShow: Boolean) {
+            binding.deleteButton.animate().cancel()
+
+            if (isShow) {
+                binding.deleteButton.apply {
+                    if (visibility != View.VISIBLE) {
+                        alpha = 0f
+                        scaleX = 0.5f
+                        scaleY = 0.5f
+                        visibility = View.VISIBLE
+                    }
+                    animate()
+                        .alpha(1f)
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(200)
+                        .start()
+                }
+            } else {
+                binding.deleteButton.apply {
+                    if (visibility == View.VISIBLE) {
+                        animate()
+                            .alpha(0f)
+                            .scaleX(0.5f)
+                            .scaleY(0.5f)
+                            .setDuration(150)
+                            .withEndAction {
+                                visibility = View.GONE
+                            }
+                            .start()
+                    }
+                }
+            }
+        }
+
+    }
+
+    companion object {
+        const val editMode: String = "EDIT_MODE"
     }
 
 }

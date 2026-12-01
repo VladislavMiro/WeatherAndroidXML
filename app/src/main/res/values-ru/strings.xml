@@ -23,4 +23,9 @@
     <string name="alert_error_title">Ошибка</string>
     <string name="tool_bar_back_button">Назад</string>
     <string name="search_view_title">Поиск</string>
+    <string name="edit_menu_button_title">Изменить</string>
+    <string name="delete_item_dialog_title">Удалить элемент?</string>
+    <string name="delete_item_dialog_message">Вы уверены что хотите удалить элемент?</string>
+    <string name="delete_button_title">Удалить</string>
+    <string name="cancel_button_title">Отмена</string>
 </resources>

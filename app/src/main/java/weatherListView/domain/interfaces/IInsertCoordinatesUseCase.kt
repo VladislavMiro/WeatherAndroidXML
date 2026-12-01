@@ -4,5 +4,5 @@ import weatherListView.domain.Region
 import weatherListView.domain.models.CoordinatesDomain
 
 interface IInsertCoordinatesUseCase {
-    suspend fun insert(data: Region): Result<Unit>
+    suspend fun insert(data: CoordinatesDomain): Result<Unit>
 }

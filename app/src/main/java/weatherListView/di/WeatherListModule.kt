@@ -4,18 +4,20 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import weatherListView.domain.interfaces.IDeleteCoordinatesUseCase
 import weatherListView.domain.interfaces.IFetchLocationsUseCase
 import weatherListView.domain.interfaces.IInsertCoordinatesUseCase
 import weatherListView.domain.interfaces.ILoadCoordinatesUseCase
 import weatherListView.domain.interfaces.ILocationListApiRepository
 import weatherListView.domain.interfaces.IStorageManagerRepository
+import weatherListView.domain.useCases.DeleteCoordinatesUseCase
 import weatherListView.domain.useCases.FetchLocationsUseCase
 import weatherListView.domain.useCases.InsertCoordinatesUseCase
 import weatherListView.domain.useCases.LoadCoordinatesUseCase
 
 @Module
 @InstallIn(SingletonComponent::class)
-class WeatherListModule {
+object WeatherListModule {
 
     @Provides
     fun provideLocationUseCase(repository: ILocationListApiRepository): IFetchLocationsUseCase {
@@ -30,6 +32,11 @@ class WeatherListModule {
     @Provides
     fun provideLoadCoordinatesUseCase(repository: IStorageManagerRepository): ILoadCoordinatesUseCase {
         return LoadCoordinatesUseCase(repository)
+    }
+
+    @Provides
+    fun provideDeleteCoordinatesUseCase(repository: IStorageManagerRepository): IDeleteCoordinatesUseCase {
+        return DeleteCoordinatesUseCase(repository)
     }
 
 }

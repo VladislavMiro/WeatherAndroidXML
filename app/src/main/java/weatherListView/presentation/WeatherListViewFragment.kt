@@ -5,9 +5,11 @@ import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.widget.doOnTextChanged
+import com.example.mainView.R
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -16,14 +18,17 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mainView.databinding.FragmentWeatherListViewBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.search.SearchBar
 import com.google.android.material.search.SearchView
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import weatherListView.domain.Region
 import weatherListView.domain.models.LocationWeather
 import weatherListView.presentation.adapters.SearchViewListAdapter
 import weatherListView.presentation.adapters.WeatherListViewAdapter
+import androidx.core.view.get
 
 @AndroidEntryPoint
 class WeatherListViewFragment : Fragment() {
@@ -32,6 +37,8 @@ class WeatherListViewFragment : Fragment() {
     private val viewModel: WeatherListViewModel by viewModels()
     private var searchViewListAdapter: SearchViewListAdapter? = SearchViewListAdapter()
     private var weatherListAdapter: WeatherListViewAdapter? = WeatherListViewAdapter()
+
+    private var isEditMode = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -67,6 +74,17 @@ class WeatherListViewFragment : Fragment() {
 
     fun bindings() {
 
+        binding.toolBar.setOnMenuItemClickListener { item ->
+
+            when(item.itemId) {
+                R.id.edit_menu_button -> {
+                    setEditMode(item)
+                    true
+                }
+                else -> false
+            }
+        }
+
         binding.swipeRefresh.setOnRefreshListener {
 
         }
@@ -79,14 +97,28 @@ class WeatherListViewFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                weatherListAdapter?.let { adapter ->
+                    adapter.deleteButtonClickListener
+                        .distinctUntilChanged()
+                        .collect { position ->
 
-                searchViewListAdapter?.clickListener?.collect { position ->
+                            deleteItem(position)
 
-                    viewModel.selectLocationAt(position)
-
-                    binding.searchView.hide()
+                    }
                 }
+            }
+        }
 
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                searchViewListAdapter?.let { adapter ->
+                    adapter.clickListener.collect { position ->
+
+                        viewModel.selectLocationAt(position)
+
+                        binding.searchView.hide()
+                    }
+                }
             }
         }
 
@@ -120,6 +152,31 @@ class WeatherListViewFragment : Fragment() {
                 }
         }
 
+    }
+
+    private fun deleteItem(index: Int) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.delete_item_dialog_title)
+            .setMessage(R.string.delete_item_dialog_message)
+            .setPositiveButton(R.string.delete_button_title) { dialog, _ ->
+                viewModel.deleteItemAt(index)
+
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.cancel_button_title) { dialog, _ ->
+                dialog.cancel()
+            }
+            .show()
+    }
+
+    private fun setEditMode(item: MenuItem) {
+        isEditMode = !isEditMode
+
+        val icon = if (isEditMode) R.drawable.cancel else R.drawable.edit
+
+        item.setIcon(icon)
+
+        weatherListAdapter?.setIsEditMode()
     }
 
     private fun setLocations(data: List<Region>) {
