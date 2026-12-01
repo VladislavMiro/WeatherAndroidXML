@@ -11,7 +11,7 @@ import weatherListView.data.dto.CoordinatesEntity
 @Dao
 interface ILocationStorageManager {
 
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(location: CoordinatesEntity)
 
     @Delete

@@ -19,6 +19,7 @@ import weatherListView.domain.interfaces.IInsertCoordinatesUseCase
 import weatherListView.domain.interfaces.ILoadCoordinatesUseCase
 import weatherListView.domain.models.CoordinatesDomain
 import weatherListView.domain.models.LocationWeather
+import java.util.Collections.emptyList
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -36,12 +37,13 @@ class WeatherListViewModel @Inject constructor(
     private val _state = MutableSharedFlow<WeatherListViewUIState>()
 
     private var locations: List<Region> = emptyList()
-    private var locationWeather: List<LocationWeather> = emptyList()
+    private var locationWeather: MutableList<LocationWeather> = emptyList()
 
     val state = _state.asSharedFlow()
 
     init {
         bindings()
+        loadLocations()
     }
 
     fun setSearchBarText(query: String) {
@@ -82,6 +84,8 @@ class WeatherListViewModel @Inject constructor(
             deleteCoordinatesUseCase.delete(item.coordinates)
                 .onSuccess {
                     Log.i("WeatherListViewModel.", "Deletion from data base is successful.")
+
+                    locationWeather.removeAt(index)
                 }.onFailure { error ->
                     val message = error.localizedMessage ?: "Unknow error"
 
@@ -102,7 +106,9 @@ class WeatherListViewModel @Inject constructor(
                     fetchLocations(query)
                 }
         }
-
+    }
+    
+    fun loadLocations() {
         viewModelScope.launch {
             loadCoordinatesUseCase.loadLocations()
                 .collect { item ->
@@ -114,7 +120,7 @@ class WeatherListViewModel @Inject constructor(
     private suspend fun fetchLocationWeather(coordinates: List<CoordinatesDomain>) {
         fetchLocationWeatherUseCase.fetchLocationWeather(coordinates)
             .onSuccess { items ->
-                locationWeather = items
+                locationWeather = items.toMutableList()
 
                 Log.i("WeatherListViewModel.", "Location weather list has been fetched successful.")
 

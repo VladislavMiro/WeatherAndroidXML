@@ -29,11 +29,13 @@ class WeatherListViewAdapter : RecyclerView.Adapter<WeatherListViewAdapter.Weath
         notifyDataSetChanged()
     }
 
-    @SuppressLint("NotifyDataSetChanged")
-    fun setIsEditMode() {
-        isEditMode = !isEditMode
+    fun setIsEditMode(isEditMode: Boolean) {
+        this.isEditMode = isEditMode
+
         notifyItemRangeChanged(0, itemCount, editMode)
     }
+
+    fun isEpmty(): Boolean = data.isEmpty()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WeatherListViewHolder {
         val inflater = LayoutInflater.from(parent.context)

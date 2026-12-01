@@ -78,7 +78,7 @@ class WeatherListViewFragment : Fragment() {
 
             when(item.itemId) {
                 R.id.edit_menu_button -> {
-                    setEditMode(item)
+                    editModeButtonClicked(item)
                     true
                 }
                 else -> false
@@ -99,7 +99,6 @@ class WeatherListViewFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 weatherListAdapter?.let { adapter ->
                     adapter.deleteButtonClickListener
-                        .distinctUntilChanged()
                         .collect { position ->
 
                             deleteItem(position)
@@ -169,14 +168,18 @@ class WeatherListViewFragment : Fragment() {
             .show()
     }
 
-    private fun setEditMode(item: MenuItem) {
-        isEditMode = !isEditMode
+    private fun editModeButtonClicked(item: MenuItem) {
+        weatherListAdapter?.let { adapter ->
+            if (adapter.isEpmty()) return
 
-        val icon = if (isEditMode) R.drawable.cancel else R.drawable.edit
+            isEditMode = !isEditMode
 
-        item.setIcon(icon)
+            val icon = if (isEditMode) R.drawable.cancel else R.drawable.edit
 
-        weatherListAdapter?.setIsEditMode()
+            item.setIcon(icon)
+
+            adapter.setIsEditMode(isEditMode)
+        }
     }
 
     private fun setLocations(data: List<Region>) {
@@ -184,7 +187,21 @@ class WeatherListViewFragment : Fragment() {
     }
 
     private fun setWeatherList(data: List<LocationWeather>) {
+        if (data.isEmpty()) {
+            cancelEditMode()
+        }
+
         weatherListAdapter?.setData(data)
+    }
+
+    private fun cancelEditMode() {
+        isEditMode = false
+
+        binding.toolBar.menu
+            .findItem(R.id.edit_menu_button)?.setIcon(R.drawable.edit)
+
+        weatherListAdapter?.setIsEditMode(false)
+
     }
 
     private fun cleanUpFragment() {
