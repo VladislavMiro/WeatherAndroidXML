@@ -6,8 +6,8 @@ import androidx.room3.Index
 import androidx.room3.PrimaryKey
 
 @Entity(
-    tableName = "locations",)
-    //indices = [Index(value = ["latitude", "longitude"], unique = true)])
+    tableName = "locations",
+    indices = [Index(value = ["latitude", "longitude"], unique = true)])
 data class CoordinatesEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
