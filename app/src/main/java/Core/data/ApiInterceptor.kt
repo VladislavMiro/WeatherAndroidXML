@@ -5,7 +5,7 @@ import okhttp3.Interceptor
 import okhttp3.Response
 import java.util.Locale
 
-class ApiKeyInterceptor : Interceptor {
+class ApiInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val originalRequest = chain.request()
         val lang = Locale.getDefault().language
