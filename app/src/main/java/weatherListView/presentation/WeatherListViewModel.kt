@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import weatherListView.domain.Region
 import weatherListView.domain.interfaces.IDeleteCoordinatesUseCase
+import weatherListView.domain.interfaces.IFetchLocationWeatherUseCase
 import weatherListView.domain.interfaces.IFetchLocationsUseCase
 import weatherListView.domain.interfaces.IInsertCoordinatesUseCase
 import weatherListView.domain.interfaces.ILoadCoordinatesUseCase
@@ -27,7 +28,8 @@ class WeatherListViewModel @Inject constructor(
     private val locationListUseCase: IFetchLocationsUseCase,
     private val insertCoordinatesUseCase: IInsertCoordinatesUseCase,
     private val loadCoordinatesUseCase: ILoadCoordinatesUseCase,
-    private val deleteCoordinatesUseCase: IDeleteCoordinatesUseCase
+    private val deleteCoordinatesUseCase: IDeleteCoordinatesUseCase,
+    private val fetchLocationWeatherUseCase: IFetchLocationWeatherUseCase
 ) : ViewModel() {
 
     private val searchLocationQuery = MutableSharedFlow<String>()
@@ -80,8 +82,6 @@ class WeatherListViewModel @Inject constructor(
             deleteCoordinatesUseCase.delete(item.coordinates)
                 .onSuccess {
                     Log.i("WeatherListViewModel.", "Deletion from data base is successful.")
-
-                    _state.emit(WeatherListViewUIState.DeletionItemSuccessful(index))
                 }.onFailure { error ->
                     val message = error.localizedMessage ?: "Unknow error"
 
@@ -106,15 +106,26 @@ class WeatherListViewModel @Inject constructor(
         viewModelScope.launch {
             loadCoordinatesUseCase.loadLocations()
                 .collect { item ->
-                    locationWeather = item.map { LocationWeather(
-                        temperature = "Test",
-                        location = "Test",
-                        coordinates = it
-                    ) }
-
-                    _state.emit(WeatherListViewUIState.LocationWeatherFetched(locationWeather))
+                    fetchLocationWeather(item)
                 }
         }
+    }
+
+    private suspend fun fetchLocationWeather(coordinates: List<CoordinatesDomain>) {
+        fetchLocationWeatherUseCase.fetchLocationWeather(coordinates)
+            .onSuccess { items ->
+                locationWeather = items
+
+                Log.i("WeatherListViewModel.", "Location weather list has been fetched successful.")
+
+                _state.emit(WeatherListViewUIState.LocationWeatherFetched(locationWeather))
+            }.onFailure { error ->
+                val message = error.localizedMessage ?: "Unknown error"
+
+                Log.i("WeatherListViewModel.", "Fetching location weather with error: ${message}.")
+
+                _state.emit(WeatherListViewUIState.Error(message))
+            }
     }
 
     private suspend fun fetchLocations(query: String) {
