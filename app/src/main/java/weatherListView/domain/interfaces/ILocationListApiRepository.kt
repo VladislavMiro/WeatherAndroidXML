@@ -1,6 +1,6 @@
 package weatherListView.domain.interfaces
 
-import weatherListView.domain.Region
+import weatherListView.domain.models.Region
 
 interface ILocationListApiRepository {
 

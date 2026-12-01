@@ -1,4 +1,4 @@
-package weatherListView.domain
+package weatherListView.domain.models
 
 data class Region(
     val name: String,

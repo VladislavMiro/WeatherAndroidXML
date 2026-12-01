@@ -4,13 +4,9 @@ import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mainView.databinding.WeatherListViewItemBinding
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import weatherListView.domain.models.LocationWeather
 
@@ -35,7 +31,7 @@ class WeatherListViewAdapter : RecyclerView.Adapter<WeatherListViewAdapter.Weath
         notifyItemRangeChanged(0, itemCount, editMode)
     }
 
-    fun isEpmty(): Boolean = data.isEmpty()
+    fun isEmpty(): Boolean = data.isEmpty()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WeatherListViewHolder {
         val inflater = LayoutInflater.from(parent.context)

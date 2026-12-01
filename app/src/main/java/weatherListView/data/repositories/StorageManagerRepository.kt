@@ -16,7 +16,7 @@ class StorageManagerRepository @Inject constructor(
 ) : IStorageManagerRepository {
 
     override fun loadData(): Flow<List<CoordinatesDomain>> {
-        return storageManager.loadData().map() { entities ->
+        return storageManager.loadData().map { entities ->
             entities.map { it.toDomain() }
         }
     }

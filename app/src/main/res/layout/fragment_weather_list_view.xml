@@ -64,6 +64,17 @@
         app:closeIcon="@drawable/arrow_back"
         app:layout_anchorGravity="center"
         style="@style/CustomSearchView">
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            app:showDelay="200"
+            app:showAnimationBehavior="inward"
+            app:hideAnimationBehavior="outward"
+            app:indicatorColor="@color/font"
+            app:trackColor="@color/secondBackground" />
         
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/search_view_list"

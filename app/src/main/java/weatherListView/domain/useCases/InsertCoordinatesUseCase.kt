@@ -1,6 +1,5 @@
 package weatherListView.domain.useCases
 
-import weatherListView.domain.Region
 import weatherListView.domain.interfaces.IInsertCoordinatesUseCase
 import weatherListView.domain.interfaces.IStorageManagerRepository
 import weatherListView.domain.models.CoordinatesDomain

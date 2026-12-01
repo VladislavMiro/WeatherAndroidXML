@@ -1,7 +1,7 @@
 package weatherListView.data.extensions
 
 import Core.data.dto.RegionDTO
-import weatherListView.domain.Region
+import weatherListView.domain.models.Region
 
 fun RegionDTO.toDomain(): Region {
     return Region(

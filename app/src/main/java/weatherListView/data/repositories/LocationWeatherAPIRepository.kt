@@ -1,18 +1,15 @@
 package weatherListView.data.repositories
 
-import Core.data.ILocationApiService
 import Core.data.IWeatherAPIService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
-import okhttp3.Dispatcher
 import weatherListView.data.extensions.toWeatherListDomain
 import weatherListView.domain.interfaces.ILocationWeatherAPIRepository
 import weatherListView.domain.models.CoordinatesDomain
 import weatherListView.domain.models.LocationWeather
-import java.util.Collections.emptyList
 import javax.inject.Inject
 import javax.inject.Singleton
 

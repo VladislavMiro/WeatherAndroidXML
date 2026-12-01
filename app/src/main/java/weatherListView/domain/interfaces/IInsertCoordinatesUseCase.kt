@@ -1,6 +1,5 @@
 package weatherListView.domain.interfaces
 
-import weatherListView.domain.Region
 import weatherListView.domain.models.CoordinatesDomain
 
 interface IInsertCoordinatesUseCase {

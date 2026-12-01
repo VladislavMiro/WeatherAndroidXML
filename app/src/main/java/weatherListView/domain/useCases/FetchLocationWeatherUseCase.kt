@@ -1,6 +1,5 @@
 package weatherListView.domain.useCases
 
-import Core.data.IWeatherAPIService
 import weatherListView.domain.interfaces.IFetchLocationWeatherUseCase
 import weatherListView.domain.interfaces.ILocationWeatherAPIRepository
 import weatherListView.domain.models.CoordinatesDomain

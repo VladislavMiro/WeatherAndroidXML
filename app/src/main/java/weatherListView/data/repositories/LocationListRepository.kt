@@ -4,7 +4,7 @@ import Core.data.ILocationApiService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import weatherListView.data.extensions.toDomain
-import weatherListView.domain.Region
+import weatherListView.domain.models.Region
 import weatherListView.domain.interfaces.ILocationListApiRepository
 import javax.inject.Inject
 import javax.inject.Singleton

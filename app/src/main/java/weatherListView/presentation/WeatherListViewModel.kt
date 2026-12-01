@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import weatherListView.domain.Region
+import weatherListView.domain.models.Region
 import weatherListView.domain.interfaces.IDeleteCoordinatesUseCase
 import weatherListView.domain.interfaces.IFetchLocationWeatherUseCase
 import weatherListView.domain.interfaces.IFetchLocationsUseCase
@@ -54,6 +54,10 @@ class WeatherListViewModel @Inject constructor(
                 searchLocationQuery.emit(query)
             }
         }
+    }
+
+    fun refreshData() {
+        loadLocations()
     }
 
     fun selectLocationAt(index: Int) {
@@ -118,6 +122,8 @@ class WeatherListViewModel @Inject constructor(
     }
 
     private suspend fun fetchLocationWeather(coordinates: List<CoordinatesDomain>) {
+        _state.emit(WeatherListViewUIState.weatherLoading)
+
         fetchLocationWeatherUseCase.fetchLocationWeather(coordinates)
             .onSuccess { items ->
                 locationWeather = items.toMutableList()
@@ -135,6 +141,8 @@ class WeatherListViewModel @Inject constructor(
     }
 
     private suspend fun fetchLocations(query: String) {
+        _state.emit(WeatherListViewUIState.locationLoading)
+
         locationListUseCase.fetchLocation(query)
             .onSuccess { locations ->
                 this.locations = locations

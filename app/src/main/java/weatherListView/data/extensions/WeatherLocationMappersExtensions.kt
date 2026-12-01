@@ -27,14 +27,6 @@ fun CoordinatesDomain.toEntity(): CoordinatesEntity {
     )
 }
 
-fun LocationWeather.toEntity(): CoordinatesEntity {
-    return CoordinatesEntity(
-        id = this.coordinates.id,
-        lat = this.coordinates.lat,
-        lon = this.coordinates.lon
-    )
-}
-
 fun WeatherDTO.toWeatherListDomain(coordinates: CoordinatesDomain): LocationWeather {
     val locale = Locale.getDefault()
     val numberFormater = NumberFormat.getInstance(locale).apply {

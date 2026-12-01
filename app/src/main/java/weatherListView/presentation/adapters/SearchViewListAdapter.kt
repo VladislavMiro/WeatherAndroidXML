@@ -7,10 +7,9 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mainView.databinding.SearchViewItemBinding
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import weatherListView.domain.Region
+import weatherListView.domain.models.Region
 
 class SearchViewListAdapter : RecyclerView.Adapter<SearchViewListAdapter.SearchViewItemViewHolder>() {
 
@@ -41,7 +40,7 @@ class SearchViewListAdapter : RecyclerView.Adapter<SearchViewListAdapter.SearchV
     override fun getItemCount(): Int = data.size
 
     inner class SearchViewItemViewHolder(
-        private val binding: SearchViewItemBinding
+        binding: SearchViewItemBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val textView: TextView = binding.searchViewItemTextView

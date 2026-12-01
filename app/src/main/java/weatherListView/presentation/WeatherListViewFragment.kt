@@ -1,34 +1,27 @@
 package weatherListView.presentation
 
-import android.location.Location
 import android.os.Bundle
-import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.widget.doOnTextChanged
-import com.example.mainView.R
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.mainView.R
 import com.example.mainView.databinding.FragmentWeatherListViewBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.search.SearchBar
-import com.google.android.material.search.SearchView
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import weatherListView.domain.Region
+import weatherListView.domain.models.Region
 import weatherListView.domain.models.LocationWeather
 import weatherListView.presentation.adapters.SearchViewListAdapter
 import weatherListView.presentation.adapters.WeatherListViewAdapter
-import androidx.core.view.get
 
 @AndroidEntryPoint
 class WeatherListViewFragment : Fragment() {
@@ -63,6 +56,7 @@ class WeatherListViewFragment : Fragment() {
         searchViewLayoutManager.orientation = RecyclerView.VERTICAL
         weatherListLayoutManager.orientation = RecyclerView.VERTICAL
 
+        binding.progressView.hide()
         binding.searchViewList.adapter = searchViewListAdapter
         binding.searchViewList.layoutManager = searchViewLayoutManager
 
@@ -73,12 +67,11 @@ class WeatherListViewFragment : Fragment() {
     }
 
     fun bindings() {
-
         binding.toolBar.setOnMenuItemClickListener { item ->
-
             when(item.itemId) {
                 R.id.edit_menu_button -> {
                     editModeButtonClicked(item)
+
                     true
                 }
                 else -> false
@@ -86,7 +79,7 @@ class WeatherListViewFragment : Fragment() {
         }
 
         binding.swipeRefresh.setOnRefreshListener {
-
+            viewModel.refreshData()
         }
 
         binding.searchView.editText.doOnTextChanged { text, _, _, _ ->
@@ -100,9 +93,7 @@ class WeatherListViewFragment : Fragment() {
                 weatherListAdapter?.let { adapter ->
                     adapter.deleteButtonClickListener
                         .collect { position ->
-
                             deleteItem(position)
-
                     }
                 }
             }
@@ -136,10 +127,13 @@ class WeatherListViewFragment : Fragment() {
                 .collect { state ->
                     when (state) {
                         is WeatherListViewUIState.Error -> {
-
+                            showError(state.message)
                         }
-                        WeatherListViewUIState.Loading -> {
-
+                        WeatherListViewUIState.locationLoading -> {
+                            showLocationSearchProgressBar(true)
+                        }
+                        WeatherListViewUIState.weatherLoading -> {
+                            showSwipeToRefreshProgressBar(true)
                         }
                         is WeatherListViewUIState.LocationsFetched -> {
                             setLocations(state.locations)
@@ -157,6 +151,7 @@ class WeatherListViewFragment : Fragment() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.delete_item_dialog_title)
             .setMessage(R.string.delete_item_dialog_message)
+            .setCancelable(false)
             .setPositiveButton(R.string.delete_button_title) { dialog, _ ->
                 viewModel.deleteItemAt(index)
 
@@ -168,9 +163,35 @@ class WeatherListViewFragment : Fragment() {
             .show()
     }
 
+    private fun showError(message: String) {
+        showLocationSearchProgressBar(false)
+        showSwipeToRefreshProgressBar(false)
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.alert_error_title)
+            .setMessage(message)
+            .setCancelable(false)
+            .setPositiveButton(R.string.ok_button_title) { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
+    }
+
+    private fun showLocationSearchProgressBar(isShow: Boolean) {
+        if (isShow) {
+            binding.progressView.show()
+        } else {
+            binding.progressView.hide()
+        }
+    }
+
+    private fun showSwipeToRefreshProgressBar(isShow: Boolean) {
+        binding.swipeRefresh.isRefreshing = isShow
+    }
+
     private fun editModeButtonClicked(item: MenuItem) {
         weatherListAdapter?.let { adapter ->
-            if (adapter.isEpmty()) return
+            if (adapter.isEmpty()) return
 
             isEditMode = !isEditMode
 
@@ -183,10 +204,13 @@ class WeatherListViewFragment : Fragment() {
     }
 
     private fun setLocations(data: List<Region>) {
+        showLocationSearchProgressBar(false)
         searchViewListAdapter?.setData(data)
     }
 
     private fun setWeatherList(data: List<LocationWeather>) {
+        showSwipeToRefreshProgressBar(false)
+
         if (data.isEmpty()) {
             cancelEditMode()
         }
@@ -201,7 +225,6 @@ class WeatherListViewFragment : Fragment() {
             .findItem(R.id.edit_menu_button)?.setIcon(R.drawable.edit)
 
         weatherListAdapter?.setIsEditMode(false)
-
     }
 
     private fun cleanUpFragment() {
