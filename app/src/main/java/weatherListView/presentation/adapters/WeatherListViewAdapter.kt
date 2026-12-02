@@ -44,6 +44,7 @@ class WeatherListViewAdapter : RecyclerView.Adapter<WeatherListViewAdapter.Weath
         val data = this.data[position]
 
         holder.setData(data)
+        holder.showDeleteButton(isEditMode)
     }
 
     override fun onBindViewHolder(holder: WeatherListViewHolder, position: Int, payloads: MutableList<Any>) {
