@@ -12,10 +12,6 @@ import weatherView.domain.models.CurrentWeather
 class WeatherHeaderView : LinearLayout {
 
     private lateinit var binding: WeatherHeaderViewBinding
-    private lateinit var locationTextView: TextView
-    private lateinit var descriptionTextView: TextView
-    private lateinit var imageView: ImageView
-    private lateinit var temperature: TextView
 
     constructor(context: Context) : super(context) {
         setupView(context)
@@ -34,9 +30,9 @@ class WeatherHeaderView : LinearLayout {
     }
 
     fun setData(data: CurrentWeather) {
-        locationTextView.text = data.location
-        descriptionTextView.text = data.condition
-        temperature.text = data.temp
+        binding.locationLabel.text = data.location
+        binding.descriptionLabel.text = data.condition
+        binding.temperatureLabel.text = data.temp
 
         data.icon?.let { icon ->
             val iconID = context.resources.getIdentifier(
@@ -46,19 +42,15 @@ class WeatherHeaderView : LinearLayout {
             )
 
             if (iconID != 0) {
-                imageView.setImageResource(iconID)
+                binding.imageView.setImageResource(iconID)
             }
         }
     }
 
     private fun setupView(context: Context) {
         val inflater = LayoutInflater.from(context)
-        binding = WeatherHeaderViewBinding.inflate(inflater, this, true)
 
-        locationTextView = binding.locationLabel
-        descriptionTextView = binding.descriptionLabel
-        imageView = binding.imageView
-        temperature = binding.temperatureLabel
+        binding = WeatherHeaderViewBinding.inflate(inflater, this, true)
     }
 
 }
