@@ -43,7 +43,6 @@ class WeatherListViewModel @Inject constructor(
 
     init {
         bindings()
-        loadLocations()
     }
 
     fun setSearchBarText(query: String) {
@@ -58,6 +57,10 @@ class WeatherListViewModel @Inject constructor(
 
     fun refreshData() {
         loadLocations()
+    }
+
+    fun selectWeatherListItemAt(index: Int): LocationWeather {
+        return locationWeather[index]
     }
 
     fun selectLocationAt(index: Int) {

@@ -11,6 +11,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mainView.R
@@ -28,8 +29,8 @@ class WeatherListViewFragment : Fragment() {
 
     private lateinit var binding: FragmentWeatherListViewBinding
     private val viewModel: WeatherListViewModel by viewModels()
-    private var searchViewListAdapter: SearchViewListAdapter? = SearchViewListAdapter()
-    private var weatherListAdapter: WeatherListViewAdapter? = WeatherListViewAdapter()
+    private var searchViewListAdapter: SearchViewListAdapter? = null
+    private var weatherListAdapter: WeatherListViewAdapter? = null
 
     private var isEditMode = false
 
@@ -44,12 +45,20 @@ class WeatherListViewFragment : Fragment() {
         return binding.root
     }
 
+    override fun onStart() {
+        super.onStart()
+        viewModel.loadLocations()
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         cleanUpFragment()
     }
 
     fun setupFragment() {
+        this.searchViewListAdapter = SearchViewListAdapter()
+        this.weatherListAdapter = WeatherListViewAdapter()
+
         val searchViewLayoutManager = LinearLayoutManager(context)
         val weatherListLayoutManager = LinearLayoutManager(context)
 
@@ -103,7 +112,6 @@ class WeatherListViewFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 searchViewListAdapter?.let { adapter ->
                     adapter.clickListener.collect { position ->
-
                         viewModel.selectLocationAt(position)
 
                         binding.searchView.hide()
@@ -114,11 +122,9 @@ class WeatherListViewFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-
                 weatherListAdapter?.selectedItemListener?.collect { position ->
-
+                    selectWeatherListItemAt(position)
                 }
-
             }
         }
 
@@ -145,6 +151,17 @@ class WeatherListViewFragment : Fragment() {
                 }
         }
 
+    }
+
+    private fun selectWeatherListItemAt(index: Int) {
+        val data = viewModel.selectWeatherListItemAt(index)
+        val action = WeatherListViewFragmentDirections
+            .presentWeatherViewFromWeatherViewList(
+                latitude = data.coordinates.lat,
+                longitude = data.coordinates.lon
+            )
+
+        findNavController().navigate(action)
     }
 
     private fun deleteItem(index: Int) {

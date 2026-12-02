@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
@@ -26,7 +27,7 @@ class DetailAirConditionFragment : Fragment() {
     private lateinit var navigationController: NavController
     private val adapter = DetailAirConditionListAdapter()
 
-    private val viewModel: WeatherViewModel by activityViewModels()
+    private val viewModel: AirConditionViewModel by viewModels()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View {

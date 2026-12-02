@@ -17,8 +17,13 @@ class WeatherApiUseCase @Inject constructor(
     private val locationServiceRepository: ILocationServiceRepository
 ) : IWeatherApiUseCase {
 
-    override suspend fun getWeather(): Result<Weather> {
-        Log.i("WeatherApiUseCase:", "Works")
+    override suspend fun getWeather(latitude: Float?, longitude: Float?): Result<Weather> {
+
+        if (latitude != null && longitude != null) {
+            return weatherApiRepository.getWeather(
+                latitude = latitude.toDouble(),
+                longitude = longitude.toDouble())
+        }
 
         val coordinates = locationServiceRepository.getLocation().getOrElse { error ->
             return Result.failure(error)
@@ -28,6 +33,7 @@ class WeatherApiUseCase @Inject constructor(
             latitude = coordinates.latitude,
             longitude = coordinates.longitude
         )
+
     }
 
 }

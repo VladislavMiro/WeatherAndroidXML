@@ -14,6 +14,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
@@ -23,6 +24,7 @@ import com.example.mainView.databinding.FragmentWeatherViewBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import weatherListView.presentation.WeatherListViewFragmentDirections
 import weatherView.domain.models.Weather
 import weatherView.presentation.uiElements.AirConditionView
 import weatherView.presentation.uiElements.DayForecastView
@@ -50,7 +52,7 @@ class WeatherView : Fragment() {
         }
     }
 
-    private val viewModel: WeatherViewModel by activityViewModels()
+    private val viewModel: WeatherViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -79,7 +81,7 @@ class WeatherView : Fragment() {
         contentContainer = binding.contentContainer
 
         airConditionView.onClickSeeMoreButton {
-            navigationController.navigate(R.id.present_detail_air_condition_fragment)
+            showDetailAirConditionFragment()
         }
 
         swipeRefreshLayout.setOnRefreshListener {
@@ -146,7 +148,6 @@ class WeatherView : Fragment() {
     private fun isLoading() {
         swipeRefreshLayout.post {
             swipeRefreshLayout.isRefreshing = true
-
         }
 
         airConditionView.setButtonInactive(true)
@@ -180,7 +181,13 @@ class WeatherView : Fragment() {
         }
     }
 
-    fun showPermissionsRequest() {
+    private fun showDetailAirConditionFragment() {
+        val data = viewModel.data
+        val action = WeatherViewDirections.presentDetailAirConditionFragment(data)
+
+        navigationController.navigate(action)
+    }
+    private fun showPermissionsRequest() {
         permissionLauncher.launch(
             arrayOf(
                 Manifest.permission.ACCESS_FINE_LOCATION,
