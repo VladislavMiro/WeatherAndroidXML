@@ -25,7 +25,7 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
         val inflater = LayoutInflater.from(parent.context)
         val itemBinding = ForecastItemBinding.inflate(inflater, parent, false)
 
-        return DayForecastViewHolder(itemBinding, parent.context)
+        return DayForecastViewHolder(itemBinding)
     }
 
     override fun onBindViewHolder(holder: DayForecastViewHolder, position: Int) {
@@ -38,7 +38,6 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
 
     class DayForecastViewHolder(
         private val binding: ForecastItemBinding,
-        private val context: Context
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun setData(data: DailyForecast) {
@@ -46,10 +45,10 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
             binding.dayForecastTemperature.text = data.temp
 
             data.icon?.let { icon ->
-                val iconID = context.resources.getIdentifier(
+                val iconID = binding.root.context.resources.getIdentifier(
                     icon,
                     "drawable",
-                    context.packageName
+                    binding.root.context.packageName
                 )
 
                 if (iconID != 0) {
