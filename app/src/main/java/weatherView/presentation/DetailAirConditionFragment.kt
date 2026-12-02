@@ -21,11 +21,7 @@ import weatherView.presentation.uiElements.WeatherHeaderView
 class DetailAirConditionFragment : Fragment() {
 
     private lateinit var binding: FragmentDetailAirConditionBinding
-    private lateinit var header: WeatherHeaderView
-    private lateinit var airConditionList: RecyclerView
-    private lateinit var toolbar: Toolbar
-    private lateinit var navigationController: NavController
-    private val adapter = DetailAirConditionListAdapter()
+    private var adapter: DetailAirConditionListAdapter? = null
 
     private val viewModel: AirConditionViewModel by viewModels()
 
@@ -44,31 +40,35 @@ class DetailAirConditionFragment : Fragment() {
     }
 
     fun setupFragment() {
+        this.adapter = DetailAirConditionListAdapter()
+
         val layout = GridLayoutManager(
             context, 2,
             RecyclerView.VERTICAL, false
         )
 
-        navigationController = findNavController()
+        val navigationController = findNavController()
 
-        toolbar = binding.detailAirConditionToolBar
-        header = binding.headerView
-        airConditionList = binding.detailAirConditionList
-
-        airConditionList.adapter = adapter
-        airConditionList.layoutManager = layout
+        binding.detailAirConditionList.adapter = adapter
+        binding.detailAirConditionList.layoutManager = layout
 
 
-        toolbar.setNavigationOnClickListener {
+        binding.detailAirConditionToolBar.setNavigationOnClickListener {
             navigationController.popBackStack()
         }
     }
 
     fun setData() {
         viewModel.data?.let { data ->
-            header.setData(data.current)
-            adapter.setData(data.airCondition)
+            binding.headerView.setData(data.current)
+            adapter?.setData(data.airCondition)
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        adapter = null
+        binding.detailAirConditionList.adapter = null
     }
 
 }

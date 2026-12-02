@@ -42,21 +42,17 @@ class DetailAirConditionListAdapter :
 
 
     class DetailAirConditionDetailItemViewHolder(
-        binding: DetailAirConditionItemBinding,
+        private val binding: DetailAirConditionItemBinding,
         private val resources: Resources
     ) : RecyclerView.ViewHolder(binding.root) {
-
-        private val imageView = binding.imageView
-        private val titleTextView = binding.detailAirConditionItemTitle
-        private val dataTextView = binding.detailAirConditionItemDataLabel
 
         fun setData(data: AirCondition) {
             val title = data.title.getStringResourceID()
             val icon = data.title.getIconResourceID()
 
-            imageView.setImageResource(icon)
-            titleTextView.text = resources.getString(title)
-            dataTextView.text = data.data
+            binding.imageView.setImageResource(icon)
+            binding.detailAirConditionItemTitle.text = resources.getString(title)
+            binding.detailAirConditionItemDataLabel.text = data.data
         }
 
     }

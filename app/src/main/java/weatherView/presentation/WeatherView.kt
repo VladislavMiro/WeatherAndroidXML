@@ -34,14 +34,6 @@ import weatherView.presentation.uiElements.WeekForecastView
 @AndroidEntryPoint
 class WeatherView : Fragment() {
     private lateinit var binding: FragmentWeatherViewBinding
-    private lateinit var headerView: WeatherHeaderView
-    private lateinit var dayForecastView: DayForecastView
-    private lateinit var weekForecastView: WeekForecastView
-    private lateinit var airConditionView: AirConditionView
-    private lateinit var swipeRefreshLayout: SwipeRefreshLayout
-    private lateinit var contentContainer: View
-    private lateinit var navigationController: NavController
-
     private val requestPermission = ActivityResultContracts.RequestMultiplePermissions()
     private val permissionLauncher = registerForActivityResult(requestPermission) { permissions ->
         val isFineLocation = permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true
@@ -72,20 +64,11 @@ class WeatherView : Fragment() {
     }
 
     private fun setupFragment() {
-        navigationController = findNavController()
-
-        headerView = binding.weatherHeaderView
-        dayForecastView = binding.dayForecast
-        weekForecastView = binding.weekForecast
-        airConditionView = binding.airCondition
-        swipeRefreshLayout = binding.swipeToRefreshLayout
-        contentContainer = binding.contentContainer
-
-        airConditionView.onClickSeeMoreButton {
+        binding.airCondition.onClickSeeMoreButton {
             showDetailAirConditionFragment()
         }
 
-        swipeRefreshLayout.setOnRefreshListener {
+        binding.swipeToRefreshLayout.setOnRefreshListener {
             viewModel.requestData()
         }
 
@@ -95,34 +78,35 @@ class WeatherView : Fragment() {
     }
 
     private fun setupSwipeToRefreshLayout() {
-        ViewCompat.setOnApplyWindowInsetsListener(contentContainer) { view, windowInsets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.contentContainer) { view, windowInsets ->
             val density = resources.displayMetrics.density
             val triggerUpdateDensity = (120 * density).toInt()
             val topInset = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars()).top
 
             view.updatePadding(top = topInset)
 
-            swipeRefreshLayout.setProgressViewOffset(
+            binding.swipeToRefreshLayout.setProgressViewOffset(
                 false,
                 topInset,
                 topInset + 120
             )
 
-            swipeRefreshLayout.setDistanceToTriggerSync(triggerUpdateDensity)
+            binding.swipeToRefreshLayout.setDistanceToTriggerSync(triggerUpdateDensity)
 
             windowInsets
         }
     }
 
     private fun setupToolBar() {
-        val curDestinationId = navigationController.currentDestination?.id
+        val navController = findNavController()
+        val curDestinationId = navController.currentDestination?.id
         val isDestinationFromWeatherList = curDestinationId == R.id.selected_weather_list_item
 
         if (isDestinationFromWeatherList) {
             binding.toolBar.visibility = View.VISIBLE
 
             binding.toolBar.setNavigationOnClickListener {
-                navigationController.popBackStack()
+                navController.popBackStack()
             }
 
             viewModel.data?.current?.location?.let {
@@ -158,30 +142,30 @@ class WeatherView : Fragment() {
             .setTitle(R.string.alert_error_title)
             .setMessage(message)
             .setCancelable(false)
-            .setPositiveButton("OK") { dialog, _ ->
-                swipeRefreshLayout.isRefreshing = false
-                airConditionView.setButtonInactive(false)
+            .setPositiveButton(R.string.ok_button_title) { dialog, _ ->
+                binding.swipeToRefreshLayout.isRefreshing = false
+                binding.airCondition.setButtonInactive(false)
 
                 dialog.dismiss()
             }.show()
     }
 
     private fun isLoading() {
-        swipeRefreshLayout.post {
-            swipeRefreshLayout.isRefreshing = true
+        binding.swipeToRefreshLayout.post {
+            binding.swipeToRefreshLayout.isRefreshing = true
         }
 
-        airConditionView.setButtonInactive(true)
+        binding.airCondition.setButtonInactive(true)
     }
 
     private fun updateData(data: Weather) {
-        swipeRefreshLayout.isRefreshing = false
-        airConditionView.setButtonInactive(false)
+        binding.swipeToRefreshLayout.isRefreshing = false
+        binding.airCondition.setButtonInactive(false)
 
-        headerView.setData(data.current)
-        dayForecastView.setData(data.dailyForecast)
-        weekForecastView.setData(data.weekForecast)
-        airConditionView.setData(data.airCondition)
+        binding.weatherHeaderView.setData(data.current)
+        binding.dayForecast.setData(data.dailyForecast)
+        binding.weekForecast.setData(data.weekForecast)
+        binding.airCondition.setData(data.airCondition)
     }
 
     private fun checkPermissionsAndRequestData() {
@@ -206,7 +190,7 @@ class WeatherView : Fragment() {
         val data = viewModel.data
         val action = WeatherViewDirections.presentDetailAirConditionFragment(data)
 
-        navigationController.navigate(action)
+        findNavController().navigate(action)
     }
     private fun showPermissionsRequest() {
         permissionLauncher.launch(

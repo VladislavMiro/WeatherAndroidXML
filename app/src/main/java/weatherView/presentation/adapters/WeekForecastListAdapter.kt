@@ -41,19 +41,14 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
     override fun getItemCount(): Int = data.size
 
     class WeekForecastViewHolder(
-        binding: WeekForecastItemBinding,
+        private val binding: WeekForecastItemBinding,
         private val context: Context
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        private val dayTextView = binding.weekForecastItemWeekDayLabel
-        private val imageView = binding.weekForecastItemIcon
-        private val conditionTextView = binding.weekForecastItemConditionLabel
-        private val temperatureTextView = binding.weekForecastItemTempLabel
-
         fun setData(data: WeekForecast) {
-            dayTextView.text = data.day
-            conditionTextView.text = data.condition
-            temperatureTextView.text = data.temperature
+            binding.weekForecastItemWeekDayLabel.text = data.day
+            binding.weekForecastItemConditionLabel.text = data.condition
+            binding.weekForecastItemTempLabel.text = data.temperature
 
             data.icon?.let { icon ->
                 val iconID = context.resources.getIdentifier(
@@ -63,7 +58,7 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
                 )
 
                 if (iconID != 0) {
-                    imageView.setImageResource(iconID)
+                    binding.weekForecastItemIcon.setImageResource(iconID)
                 }
 
             }

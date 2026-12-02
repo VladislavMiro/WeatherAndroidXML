@@ -25,16 +25,11 @@ class WeatherViewModel @Inject constructor(
 
     fun requestData() {
         viewModelScope.launch(Dispatchers.IO) {
-
             val longitude: Float? = savedStateHandle.get<Float>("longitude")?.takeIf {
-                Log.i("WeatherViewModel.","long = ${it}")
                 it != 9999.0F  }
             val latitude: Float? = savedStateHandle.get<Float>("latitude")?.takeIf {
-                Log.i("WeatherViewModel.","lat = ${it}")
                 it != 9999.0F
             }
-
-            Log.i("WeatherViewModel.","long = ${longitude}, lat = ${latitude}")
 
             _state.emit(WeatherViewUIState.Loading)
 

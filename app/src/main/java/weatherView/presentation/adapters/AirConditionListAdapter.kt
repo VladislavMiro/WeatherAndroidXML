@@ -14,6 +14,7 @@ class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.Air
 
     private var data: List<AirCondition> = emptyList()
     private var count: Int = 0
+
     @SuppressLint("NotifyDataSetChanged")
     fun setData(data: List<AirCondition>) {
         this.data = data
@@ -39,20 +40,17 @@ class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.Air
     override fun getItemCount(): Int = count
 
     class AirConditionListViewHolder(
-        binding: AirConditionItemBinding,
+        private val binding: AirConditionItemBinding,
         private val resources: Resources
     ) : RecyclerView.ViewHolder(binding.root) {
-        private val imageView: ImageView = binding.airConditionIcon
-        private val titleTextView: TextView = binding.airConditionItemTitle
-        private val dataTextView: TextView = binding.airConditionItemData
 
         fun setData(data: AirCondition) {
             val title = data.title.getStringResourceID()
             val icon = data.title.getIconResourceID()
 
-            imageView.setImageResource(icon)
-            titleTextView.text = resources.getString(title)
-            dataTextView.text = data.data
+            binding.airConditionIcon.setImageResource(icon)
+            binding.airConditionItemTitle.text = resources.getString(title)
+            binding.airConditionItemData.text = data.data
         }
     }
 }

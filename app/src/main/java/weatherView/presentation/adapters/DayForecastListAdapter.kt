@@ -37,17 +37,13 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
     override fun getItemCount(): Int = data.size
 
     class DayForecastViewHolder(
-        binding: ForecastItemBinding,
+        private val binding: ForecastItemBinding,
         private val context: Context
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        private val timeTextView: TextView = binding.dayForecastTime
-        private val imageView: ImageView = binding.dayForecastIcon
-        private val temperatureTextView: TextView = binding.dayForecastTemperature
-
         fun setData(data: DailyForecast) {
-            timeTextView.text = data.time
-            temperatureTextView.text = data.temp
+            binding.dayForecastTime.text = data.time
+            binding.dayForecastTemperature.text = data.temp
 
             data.icon?.let { icon ->
                 val iconID = context.resources.getIdentifier(
@@ -57,7 +53,7 @@ class DayForecastListAdapter : RecyclerView.Adapter<DayForecastListAdapter.DayFo
                 )
 
                 if (iconID != 0) {
-                    imageView.setImageResource(iconID)
+                    binding.dayForecastIcon.setImageResource(iconID)
                 }
             }
         }
