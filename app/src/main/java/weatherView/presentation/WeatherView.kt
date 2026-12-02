@@ -16,7 +16,10 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -33,7 +36,7 @@ import weatherView.presentation.uiElements.WeekForecastView
 
 @AndroidEntryPoint
 class WeatherView : Fragment() {
-    private lateinit var binding: FragmentWeatherViewBinding
+    private var binding: FragmentWeatherViewBinding? = null
     private val requestPermission = ActivityResultContracts.RequestMultiplePermissions()
     private val permissionLauncher = registerForActivityResult(requestPermission) { permissions ->
         val isFineLocation = permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true
@@ -50,12 +53,12 @@ class WeatherView : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View {
+    ): View? {
         binding = FragmentWeatherViewBinding.inflate(inflater)
 
         setupFragment()
 
-        return binding.root
+        return binding?.root
     }
 
     override fun onStart() {
@@ -63,13 +66,20 @@ class WeatherView : Fragment() {
         checkPermissionsAndRequestData()
     }
 
-    private fun setupFragment() {
-        binding.airCondition.onClickSeeMoreButton {
-            showDetailAirConditionFragment()
-        }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        cleanUpFragment()
+    }
 
-        binding.swipeToRefreshLayout.setOnRefreshListener {
-            viewModel.requestData()
+    private fun setupFragment() {
+        binding?.let { binding ->
+            binding.airCondition.onClickSeeMoreButton {
+                showDetailAirConditionFragment()
+            }
+
+            binding.swipeToRefreshLayout.setOnRefreshListener {
+                viewModel.requestData()
+            }
         }
 
         setupSwipeToRefreshLayout()
@@ -78,22 +88,24 @@ class WeatherView : Fragment() {
     }
 
     private fun setupSwipeToRefreshLayout() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.contentContainer) { view, windowInsets ->
-            val density = resources.displayMetrics.density
-            val triggerUpdateDensity = (120 * density).toInt()
-            val topInset = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+        binding?.let {  binding ->
+            ViewCompat.setOnApplyWindowInsetsListener(binding.contentContainer) { view, windowInsets ->
+                val density = resources.displayMetrics.density
+                val triggerUpdateDensity = (120 * density).toInt()
+                val topInset = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars()).top
 
-            view.updatePadding(top = topInset)
+                view.updatePadding(top = topInset)
 
-            binding.swipeToRefreshLayout.setProgressViewOffset(
-                false,
-                topInset,
-                topInset + 120
-            )
+                binding.swipeToRefreshLayout.setProgressViewOffset(
+                    false,
+                    topInset,
+                    topInset + 120
+                )
 
-            binding.swipeToRefreshLayout.setDistanceToTriggerSync(triggerUpdateDensity)
+                binding.swipeToRefreshLayout.setDistanceToTriggerSync(triggerUpdateDensity)
 
-            windowInsets
+                windowInsets
+            }
         }
     }
 
@@ -102,39 +114,44 @@ class WeatherView : Fragment() {
         val curDestinationId = navController.currentDestination?.id
         val isDestinationFromWeatherList = curDestinationId == R.id.selected_weather_list_item
 
-        if (isDestinationFromWeatherList) {
-            binding.toolBar.visibility = View.VISIBLE
+        binding.let { binding ->
+            if (isDestinationFromWeatherList) {
+                binding?.toolBar?.visibility = View.VISIBLE
 
-            binding.toolBar.setNavigationOnClickListener {
-                navController.popBackStack()
-            }
+                binding?.toolBar?.setNavigationOnClickListener {
+                    navController.popBackStack()
+                }
 
-            viewModel.data?.current?.location?.let {
-                binding.toolBar.title = it
+                viewModel.data?.current?.location?.let {
+                    binding?.toolBar?.title = it
+                }
+            } else {
+                binding?.toolBar?.visibility = View.GONE
             }
-        } else {
-            binding.toolBar.visibility = View.GONE
         }
     }
 
     private fun bindings() {
-        lifecycleScope.launch {
-            viewModel.state
-                .collect { state ->
-                    when (state) {
-                        is WeatherViewUIState.Error -> {
-                            showError(state.message)
-                        }
-                        WeatherViewUIState.Loading -> {
-                            isLoading()
-                        }
-                        is WeatherViewUIState.LoadingSuccess -> {
-                            updateData(state.data)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state
+                    .collect { state ->
+                        when (state) {
+                            is WeatherViewUIState.Error -> {
+                                showError(state.message)
+                            }
+
+                            WeatherViewUIState.Loading -> {
+                                isLoading()
+                            }
+
+                            is WeatherViewUIState.LoadingSuccess -> {
+                                updateData(state.data)
+                            }
                         }
                     }
-                }
+            }
         }
-
     }
 
     private fun showError(message: String) {
@@ -143,29 +160,33 @@ class WeatherView : Fragment() {
             .setMessage(message)
             .setCancelable(false)
             .setPositiveButton(R.string.ok_button_title) { dialog, _ ->
-                binding.swipeToRefreshLayout.isRefreshing = false
-                binding.airCondition.setButtonInactive(false)
+                binding?.swipeToRefreshLayout?.isRefreshing = false
+                binding?.airCondition?.setButtonInactive(false)
 
                 dialog.dismiss()
             }.show()
     }
 
     private fun isLoading() {
-        binding.swipeToRefreshLayout.post {
-            binding.swipeToRefreshLayout.isRefreshing = true
-        }
+        binding?.let { binding ->
+            binding.swipeToRefreshLayout.post {
+                binding.swipeToRefreshLayout.isRefreshing = true
+            }
 
-        binding.airCondition.setButtonInactive(true)
+            binding.airCondition.setButtonInactive(true)
+        }
     }
 
     private fun updateData(data: Weather) {
-        binding.swipeToRefreshLayout.isRefreshing = false
-        binding.airCondition.setButtonInactive(false)
+        binding?.let { binding ->
+            binding.swipeToRefreshLayout.isRefreshing = false
+            binding.airCondition.setButtonInactive(false)
 
-        binding.weatherHeaderView.setData(data.current)
-        binding.dayForecast.setData(data.dailyForecast)
-        binding.weekForecast.setData(data.weekForecast)
-        binding.airCondition.setData(data.airCondition)
+            binding.weatherHeaderView.setData(data.current)
+            binding.dayForecast.setData(data.dailyForecast)
+            binding.weekForecast.setData(data.weekForecast)
+            binding.airCondition.setData(data.airCondition)
+        }
     }
 
     private fun checkPermissionsAndRequestData() {
@@ -198,6 +219,10 @@ class WeatherView : Fragment() {
                 Manifest.permission.ACCESS_FINE_LOCATION,
                 Manifest.permission.ACCESS_COARSE_LOCATION)
         )
+    }
+
+    private fun cleanUpFragment() {
+        binding = null
     }
 
   }
