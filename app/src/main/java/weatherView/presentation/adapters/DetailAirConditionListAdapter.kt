@@ -24,9 +24,9 @@ class DetailAirConditionListAdapter :
             viewType: Int
         ): DetailAirConditionDetailItemViewHolder {
             val inflater = LayoutInflater.from(parent.context)
-            val binding = DetailAirConditionItemBinding.inflate(inflater)
+            val binding = DetailAirConditionItemBinding.inflate(inflater, parent, false)
 
-            return DetailAirConditionDetailItemViewHolder(binding, parent.context.resources)
+            return DetailAirConditionDetailItemViewHolder(binding)
         }
 
     override fun onBindViewHolder(
@@ -43,7 +43,6 @@ class DetailAirConditionListAdapter :
 
     class DetailAirConditionDetailItemViewHolder(
         private val binding: DetailAirConditionItemBinding,
-        private val resources: Resources
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun setData(data: AirCondition) {
@@ -51,7 +50,7 @@ class DetailAirConditionListAdapter :
             val icon = data.title.getIconResourceID()
 
             binding.imageView.setImageResource(icon)
-            binding.detailAirConditionItemTitle.text = resources.getString(title)
+            binding.detailAirConditionItemTitle.text = binding.root.context.getString(title)
             binding.detailAirConditionItemDataLabel.text = data.data
         }
 
