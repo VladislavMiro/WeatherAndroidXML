@@ -26,7 +26,7 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
         val inflater = LayoutInflater.from(parent.context)
         val binding = WeekForecastItemBinding.inflate(inflater, parent, false)
 
-        return WeekForecastViewHolder(binding, parent.context)
+        return WeekForecastViewHolder(binding)
     }
 
     override fun onBindViewHolder(
@@ -41,8 +41,7 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
     override fun getItemCount(): Int = data.size
 
     class WeekForecastViewHolder(
-        private val binding: WeekForecastItemBinding,
-        private val context: Context
+        private val binding: WeekForecastItemBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun setData(data: WeekForecast) {
@@ -51,10 +50,10 @@ class WeekForecastListAdapter : RecyclerView.Adapter<WeekForecastListAdapter.Wee
             binding.weekForecastItemTempLabel.text = data.temperature
 
             data.icon?.let { icon ->
-                val iconID = context.resources.getIdentifier(
+                val iconID = binding.root.context.resources.getIdentifier(
                     icon,
                     "drawable",
-                    context.packageName
+                    binding.root.context.packageName
                 )
 
                 if (iconID != 0) {
