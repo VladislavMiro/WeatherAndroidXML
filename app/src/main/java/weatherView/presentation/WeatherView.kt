@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat
 import com.example.mainView.R
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
@@ -89,6 +90,7 @@ class WeatherView : Fragment() {
         }
 
         setupSwipeToRefreshLayout()
+        setupToolBar()
         bindings()
     }
 
@@ -109,6 +111,25 @@ class WeatherView : Fragment() {
             swipeRefreshLayout.setDistanceToTriggerSync(triggerUpdateDensity)
 
             windowInsets
+        }
+    }
+
+    private fun setupToolBar() {
+        val curDestinationId = navigationController.currentDestination?.id
+        val isDestinationFromWeatherList = curDestinationId == R.id.selected_weather_list_item
+
+        if (isDestinationFromWeatherList) {
+            binding.toolBar.visibility = View.VISIBLE
+
+            binding.toolBar.setNavigationOnClickListener {
+                navigationController.popBackStack()
+            }
+
+            viewModel.data?.current?.location?.let {
+                binding.toolBar.title = it
+            }
+        } else {
+            binding.toolBar.visibility = View.GONE
         }
     }
 
