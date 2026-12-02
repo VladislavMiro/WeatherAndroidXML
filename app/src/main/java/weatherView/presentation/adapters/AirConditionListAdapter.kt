@@ -28,7 +28,7 @@ class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.Air
         val inflater = LayoutInflater.from(parent.context)
         val binding = AirConditionItemBinding.inflate(inflater, parent, false)
 
-        return AirConditionListViewHolder(binding, parent.context.resources)
+        return AirConditionListViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: AirConditionListViewHolder, position: Int) {
@@ -41,7 +41,6 @@ class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.Air
 
     class AirConditionListViewHolder(
         private val binding: AirConditionItemBinding,
-        private val resources: Resources
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun setData(data: AirCondition) {
@@ -49,7 +48,7 @@ class AirConditionListAdapter : RecyclerView.Adapter<AirConditionListAdapter.Air
             val icon = data.title.getIconResourceID()
 
             binding.airConditionIcon.setImageResource(icon)
-            binding.airConditionItemTitle.text = resources.getString(title)
+            binding.airConditionItemTitle.text = binding.root.context.getString(title)
             binding.airConditionItemData.text = data.data
         }
     }

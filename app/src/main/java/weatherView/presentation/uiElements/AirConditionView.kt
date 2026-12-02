@@ -14,10 +14,8 @@ import weatherView.presentation.adapters.AirConditionListAdapter
 class AirConditionView : LinearLayout {
 
     private lateinit var binding: AirConditionViewBinding
-    private lateinit var airConditionList: RecyclerView
-    private lateinit var seeMoreButton: MaterialButton
 
-    private val adapter: AirConditionListAdapter = AirConditionListAdapter()
+    private var adapter: AirConditionListAdapter = AirConditionListAdapter()
 
     constructor(context: Context) : super(context) {
         setupView(context)
@@ -40,11 +38,11 @@ class AirConditionView : LinearLayout {
     }
 
     fun setButtonInactive(isInactive: Boolean) {
-        seeMoreButton.isEnabled = !isInactive
+        binding.seeMoreButton.isEnabled = !isInactive
     }
 
     fun onClickSeeMoreButton(handler: () -> Unit) {
-        seeMoreButton.setOnClickListener {
+        binding.seeMoreButton.setOnClickListener {
             handler()
         }
     }
@@ -56,11 +54,13 @@ class AirConditionView : LinearLayout {
 
         binding = AirConditionViewBinding.inflate(inflater, this, true)
 
-        airConditionList = binding.airConditionList
-
-        airConditionList.layoutManager = gridLayout
-        airConditionList.adapter = adapter
-
-        seeMoreButton = binding.seeMoreButton
+        binding.airConditionList.layoutManager = gridLayout
+        binding.airConditionList.adapter = adapter
     }
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        binding.seeMoreButton.setOnClickListener(null)
+    }
+
 }
