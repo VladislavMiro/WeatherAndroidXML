@@ -12,7 +12,6 @@ import weatherView.presentation.adapters.WeekForecastListAdapter
 
 class WeekForecastView : LinearLayout {
 
-    private lateinit var weekForecastList: RecyclerView
     private lateinit var binding: WeekForecastViewBinding
     private var adapter: WeekForecastListAdapter = WeekForecastListAdapter()
 
@@ -44,10 +43,8 @@ class WeekForecastView : LinearLayout {
 
         binding = WeekForecastViewBinding.inflate(inflater, this, true)
 
-        weekForecastList = binding.weekForecastList
-
-        weekForecastList.layoutManager = layout
-        weekForecastList.adapter = adapter
+        binding.weekForecastList.layoutManager = layout
+        binding.weekForecastList.adapter = adapter
     }
 
 }
